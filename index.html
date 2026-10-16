@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>(function(){try{var t=localStorage.getItem('ygg-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<title>YGG Group — Tecnologia que conecta mundos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img, svg, canvas { display: block; }
+
+/* ── TOKENS ── */
+:root {
+  --bg:   #0B0B0B;
+  --surf: #111111;
+  --ln:   #1C1C1C;
+  --ln2:  #242424;
+  --w:    #F0EFE9;
+  --blue: #378ADD;
+  --ygg-blue: #1E3A8A;
+  --forge: #B3543A;
+  --flow: #5B21B6;
+  --bdim: rgba(55,138,221,.1);
+  --g1:   #4A4A4A;
+  --g2:   #888888;
+  --card-wash: rgba(255,255,255,.022);
+  --flow-tag: #8B5CF6;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+html[data-theme="light"] {
+  --bg:   #FAF9F5;
+  --surf: #F2F1EA;
+  --ln:   #E7E4DA;
+  --ln2:  #DBD7C9;
+  --w:    #17160F;
+  --blue: #1D6FC0;
+  --forge: #9A4630;
+  --flow: #5B21B6;
+  --flow-tag: #6D28D9;
+  --bdim: rgba(29,111,192,.08);
+  --g1:   #ACA99C;
+  --g2:   #5E5C54;
+  --card-wash: rgba(23,22,15,.025);
+}
+
+/* switching themes: kill all transitions for one frame so nothing can get
+   stuck mid-interpolation on a var()-driven color/background swap */
+html.theme-switching, html.theme-switching * { transition: none !important; }
+
+/* ── BASE ── */
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--w);
+  font-family: 'Archivo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ════════════════════════════════
+   ACCESSIBILITY — keyboard focus
+════════════════════════════════ */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.tc:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -4px;
+}
+
+/* ════════════════════════════════
+   NAV TOGGLE — mobile hamburger (hidden ≥769px)
+════════════════════════════════ */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-left: auto;
+  cursor: pointer;
+  z-index: 21;
+}
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--w);
+  transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ════════════════════════════════
+   HERO — GuardBase style
+════════════════════════════════ */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  border-bottom: 1px solid var(--ln2);
+  overflow: hidden;
+}
+
+/* NAV BAR */
+.hero-nav {
+  display: flex;
+  align-items: center;
+  padding: 22px 60px;
+  border-bottom: 1px solid var(--ln2);
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+.nav-menu {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.nav-cta {
+  margin-left: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  background: var(--blue);
+  color: #fff;
+  font-family: 'Archivo', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: .01em;
+  transition: background .2s;
+}
+.nav-cta:hover { background: #4A9AED; }
+
+/* THEME TOGGLE */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-right: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.tt-track {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  background: var(--ln2);
+  border: 1px solid var(--ln2);
+  border-radius: 11px;
+  transition: background .25s, border-color .25s;
+}
+.tt-knob {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--blue);
+  transition: transform .25s cubic-bezier(.22,1,.36,1), background .25s;
+}
+html[data-theme="light"] .tt-knob { transform: translateX(17px); }
+
+/* LOGO */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--w);
+}
+.logo-text {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+
+/* NAV LINKS */
+a.nl {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--g2);
+  text-decoration: none;
+  letter-spacing: .01em;
+  transition: color .2s;
+}
+a.nl:hover { color: var(--w); }
+
+/* TOPO CANVAS — full hero bg */
+#topo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* HERO BODY */
+.hero-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 80px 60px 60px;
+  position: relative;
+  z-index: 5;
+}
+
+.hero-left { max-width: 680px; }
+
+.hero-hl {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(62px, 7.8vw, 112px);
+  line-height: .9;
+  letter-spacing: -.04em;
+}
+.hero-hl em { font-style: normal; color: var(--blue); }
+
+.hero-sub {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--g2);
+  max-width: 48ch;
+  margin-top: 30px;
+}
+
+.hero-btns {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 30px;
+  background: var(--blue);
+  color: #fff;
+  font-family: 'Archivo', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: .01em;
+  transition: background .2s;
+}
+.btn-primary:hover { background: #4A9AED; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 30px;
+  background: transparent;
+  color: var(--g2);
+  font-family: 'Archivo', sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid var(--ln2);
+  letter-spacing: .01em;
+  transition: color .2s, border-color .2s;
+}
+.btn-secondary:hover { color: var(--w); border-color: var(--g1); }
+
+/* HERO FOOTER BAR */
+.hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 60px;
+  border-top: 1px solid var(--ln2);
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+.hf-corner {
+  width: 12px; height: 12px;
+  border-bottom: 1px solid var(--blue);
+  border-left: 1px solid var(--blue);
+  flex-shrink: 0;
+}
+.hf-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--g1);
+}
+.hf-dot { color: var(--blue); font-size: 9px; }
+
+/* ════════════════════════════════
+   MARQUEE
+════════════════════════════════ */
+.marquee-wrap {
+  background: rgba(55,138,221,.04);
+  border-top: 1px solid rgba(55,138,221,.26);
+  border-bottom: 1px solid rgba(55,138,221,.26);
+  padding: 13px 0;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tick 24s linear infinite;
+}
+.marquee-track span {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #4A9AED;
+  padding: 0 26px;
+}
+html[data-theme="light"] .marquee-track span { color: var(--blue); }
+.marquee-track .sep {
+  color: rgba(55,138,221,.4);
+  padding: 0 2px;
+}
+@keyframes tick {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ════════════════════════════════
+   SECTIONS
+════════════════════════════════ */
+.section {
+  position: relative;
+  border-bottom: 1px solid var(--ln2);
+}
+.sec-topo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; opacity: .5;
+}
+.si {
+  position: relative; z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 88px 80px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 52px;
+}
+.eyebrow::before {
+  content: '';
+  width: 26px; height: 1px;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+
+/* ── MANIFESTO ── */
+.man-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+.man-hl {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(38px, 4.5vw, 68px);
+  line-height: .93;
+  letter-spacing: -.035em;
+}
+.man-hl em { font-style: normal; color: var(--blue); }
+.man-body {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--g2);
+}
+.man-body p + p { margin-top: 18px; }
+
+/* ── STATS ROW ── */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--ln2);
+}
+.sb-item {
+  position: relative;
+  padding: 48px 40px;
+  border-right: 1px solid var(--ln2);
+}
+.sb-item::after {
+  content: ''; position: absolute; left: 40px; right: 40px; bottom: -1px; height: 2px;
+  background: var(--blue); transform: scaleX(0); transform-origin: left;
+  transition: transform .9s cubic-bezier(.22,1,.36,1);
+}
+.sb-item.in::after { transform: scaleX(1); }
+.sb-item:last-child { border-right: none; }
+.sb-num {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--blue);
+}
+.sb-lbl {
+  font-size: 12px;
+  color: var(--g2);
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+/* ── TRINITY CARDS ── */
+.trinity-header {
+  position: relative; z-index: 1;
+  padding: 88px 80px 56px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.trinity-subtext {
+  font-size: 15px;
+  color: var(--g2);
+  max-width: 52ch;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.tgrid {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ln2);
+  border-bottom: 1px solid var(--ln2);
+}
+.tc {
+  padding: 48px 40px 56px;
+  border-right: 1px solid var(--ln2);
+  position: relative;
+  background: var(--card-wash);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .3s, box-shadow .3s, transform .3s;
+}
+.tc::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease, cubic-bezier(.22,1,.36,1));
+}
+.tc#forge::before { background: var(--forge); }
+.tc#cloud::before { background: var(--blue); }
+.tc#flow::before  { background: #7C3AED; }
+.tc:hover::before { transform: scaleX(1); }
+.tc:last-child { border-right: none; }
+.tc:hover { z-index: 2; transform: translateY(-4px); }
+.tc#forge:hover { background: rgba(179,84,58,.07); box-shadow: 0 28px 64px -30px rgba(179,84,58,.6); }
+.tc#cloud:hover { background: rgba(55,138,221,.07); box-shadow: 0 28px 64px -30px rgba(55,138,221,.6); }
+.tc#flow:hover  { background: rgba(124,58,237,.08); box-shadow: 0 28px 64px -30px rgba(124,58,237,.6); }
+
+.tc-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--g1);
+  letter-spacing: .1em;
+  margin-bottom: 38px;
+}
+.tc-icon { margin-bottom: 30px; }
+.tc-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 25px;
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.tc-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--g2);
+}
+.tc-arr {
+  position: absolute;
+  bottom: 26px; right: 26px;
+  font-size: 16px;
+  opacity: .32;
+  transition: opacity .25s, transform .25s;
+}
+.tc:hover .tc-arr { opacity: 1; transform: translate(2px,-2px); }
+
+/* ── CTA SECTION ── */
+.cta-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+.cta-hl {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(34px, 4vw, 58px);
+  letter-spacing: -.03em;
+  line-height: .95;
+  max-width: 20ch;
+}
+.cta-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+.btn-p {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: var(--blue);
+  color: #fff;
+  font-family: 'Archivo', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  letter-spacing: .01em;
+  transition: background .2s;
+}
+.btn-p:hover { background: #4A9AED; }
+.btn-g {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: transparent;
+  color: var(--g2);
+  font-family: 'Archivo', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--ln2);
+  cursor: pointer;
+  letter-spacing: .01em;
+  transition: color .2s, border-color .2s;
+}
+.btn-g:hover { color: var(--w); border-color: var(--g1); }
+
+.cta-section::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(58% 120% at 50% 50%, rgba(55,138,221,.10), transparent 70%);
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 40px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  border-top: 1px solid var(--ln2);
+}
+.fn {
+  display: flex;
+  gap: 28px;
+}
+.fn a {
+  font-size: 12.5px;
+  color: var(--g1);
+  text-decoration: none;
+  transition: color .2s;
+}
+.fn a:hover { color: var(--w); }
+.fcopy {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--g1);
+  letter-spacing: .06em;
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — TABLET (≤1024px)
+   Everything above this point is the untouched desktop design.
+════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-nav    { padding: 22px 40px; }
+  .hero-body   { padding: 64px 40px 48px; }
+  .hero-foot   { padding: 16px 40px; }
+  .si          { padding: 72px 40px; }
+  .trinity-header { padding: 72px 40px 48px; }
+  .man-grid    { gap: 56px; }
+  .tc          { padding: 40px 28px 48px; }
+  footer       { padding: 32px 40px; }
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — MOBILE (≤768px)
+════════════════════════════════ */
+@media (max-width: 768px) {
+  /* nav → hamburger dropdown */
+  .hero-nav { padding: 16px 20px; }
+  .nav-toggle { display: flex; }
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--ln2);
+    box-shadow: 0 16px 32px -16px rgba(0,0,0,.6);
+    z-index: 20;
+  }
+  .nav-menu.open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+  a.nl { padding: 15px 20px; border-top: 1px solid var(--ln); }
+  .nav-cta { margin: 16px 20px; justify-content: center; }
+
+  /* hero */
+  .hero-body  { padding: 48px 20px 40px; }
+  .hero-hl    { font-size: clamp(38px, 11vw, 58px); }
+  .hero-sub   { font-size: 14.5px; margin-top: 22px; }
+  .hero-btns  { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 30px; }
+  .hero-foot  { padding: 14px 20px; gap: 12px; flex-wrap: wrap; }
+  .hf-label   { font-size: 9px; letter-spacing: .08em; gap: 8px; }
+
+  /* section rhythm */
+  .si              { padding: 56px 20px; }
+  .eyebrow         { margin-bottom: 36px; }
+  .trinity-header  { padding: 56px 20px 40px; }
+
+  /* manifesto: 2 col → 1 col */
+  .man-grid { grid-template-columns: 1fr; gap: 36px; }
+  .man-hl   { font-size: clamp(30px, 8vw, 48px); }
+
+  /* stats: 4 col → 2 col */
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .sb-item   { padding: 32px 24px; }
+  .sb-item::after { left: 24px; right: 24px; }
+  .sb-item:nth-child(odd)   { border-right: 1px solid var(--ln2); }
+  .sb-item:nth-child(even)  { border-right: none; }
+  .sb-item:nth-child(-n+2)  { border-bottom: 1px solid var(--ln2); }
+  .sb-item:nth-child(n+3)   { border-bottom: none; }
+  .sb-num { font-size: 40px; }
+
+  /* trinity cards: 3 col → 1 col */
+  .tgrid { grid-template-columns: 1fr; }
+  .tc    { border-right: none; border-bottom: 1px solid var(--ln2); padding: 36px 20px 44px; }
+  .tc:last-child { border-bottom: none; }
+
+  /* cta */
+  .cta-wrap  { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .cta-btns  { align-items: flex-start; }
+
+  /* footer */
+  footer { flex-direction: column; align-items: flex-start; padding: 32px 20px; gap: 20px; }
+  .fn    { flex-wrap: wrap; gap: 12px 20px; }
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (≤420px)
+════════════════════════════════ */
+@media (max-width: 420px) {
+  .hero-hl { font-size: clamp(30px, 12vw, 42px); }
+  .man-hl  { font-size: clamp(26px, 9vw, 36px); }
+  .cta-hl  { font-size: clamp(26px, 9vw, 36px); }
+  .stats-bar { grid-template-columns: 1fr; }
+  .sb-item:nth-child(n+1) { border-right: none; border-bottom: 1px solid var(--ln2); }
+  .sb-item:last-child     { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     HERO — GuardBase style
+═══════════════════════════════════ -->
+<div class="hero">
+
+  <!-- NAV -->
+  <nav class="hero-nav">
+    <a href="#" class="logo">
+      <svg width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+        <polygon points="67,28 58.5,42.72 41.5,42.72 33,28 41.5,13.28 58.5,13.28" fill="#378ADD"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="miter">
+          <polygon points="45,66 36.5,80.72 19.5,80.72 11,66 19.5,51.28 36.5,51.28"/>
+          <polygon points="89,66 80.5,80.72 63.5,80.72 55,66 63.5,51.28 80.5,51.28"/>
+        </g>
+      </svg>
+      <span class="logo-text">YGG Group</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+        <span class="tt-track"><span class="tt-knob"></span></span>
+      </button>
+      <div class="nav-links">
+        <a href="#forge" class="nl">Forge</a>
+        <a href="#cloud" class="nl">Cloud</a>
+        <a href="#flow" class="nl">Flow</a>
+        <a href="#" class="nl">Sobre</a>
+      </div>
+      <a href="#" class="nav-cta">Falar com a gente →</a>
+    </div>
+  </nav>
+
+  <!-- TOPO CANVAS -->
+  <canvas id="topo-canvas"></canvas>
+
+  <!-- CONTENT -->
+  <div class="hero-body">
+    <div class="hero-left">
+      <h1 class="hero-hl">
+        A tecnologia<br>
+        que <em>conecta</em><br>
+        sua empresa.
+      </h1>
+      <p class="hero-sub">Apps sob medida, produtos SaaS e automação com inteligência artificial. Três braços. Um DNA. Resultado real.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary">Iniciar um projeto →</a>
+        <a href="#forge" class="btn-secondary">Conheça os braços</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER BAR -->
+  <div class="hero-foot">
+    <div class="hf-corner"></div>
+    <div class="hf-label">
+      <span class="hf-dot">■</span>
+      <span>FORGE · CLOUD · FLOW — CONSULTORIA DE TECNOLOGIA</span>
+    </div>
+  </div>
+
+</div><!-- /hero -->
+
+<!-- ═══════════════════════════════════
+     MARQUEE
+═══════════════════════════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>YGG GROUP</span><span class="sep">●</span>
+    <span>YGG FORGE</span><span class="sep">●</span>
+    <span>YGG CLOUD</span><span class="sep">●</span>
+    <span>YGG FLOW</span><span class="sep">●</span>
+    <span>AUTOMAÇÃO COM IA</span><span class="sep">●</span>
+    <span>APPS SOB MEDIDA</span><span class="sep">●</span>
+    <span>SAAS // MRR</span><span class="sep">●</span>
+    <span>INTELIGÊNCIA ARTIFICIAL</span><span class="sep">●</span>
+    <span>YGG GROUP</span><span class="sep">●</span>
+    <span>YGG FORGE</span><span class="sep">●</span>
+    <span>YGG CLOUD</span><span class="sep">●</span>
+    <span>YGG FLOW</span><span class="sep">●</span>
+    <span>AUTOMAÇÃO COM IA</span><span class="sep">●</span>
+    <span>APPS SOB MEDIDA</span><span class="sep">●</span>
+    <span>SAAS // MRR</span><span class="sep">●</span>
+    <span>INTELIGÊNCIA ARTIFICIAL</span><span class="sep">●</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     MANIFESTO
+═══════════════════════════════════ -->
+<div class="section">
+  <canvas class="sec-topo"></canvas>
+  <div class="si">
+    <div class="eyebrow">01 / Manifesto</div>
+    <div class="man-grid">
+      <h2 class="man-hl">
+        Uma empresa.<br>
+        <em>Três frentes.</em><br>
+        Tecnologia<br>
+        real.
+      </h2>
+      <div class="man-body">
+        <p>YGG é o nome da árvore que, na mitologia nórdica, conecta todos os mundos. É também o que fazemos: conectamos empresas ao que há de mais avançado em tecnologia.</p>
+        <p>Somos uma consultoria com três braços operacionais — desenvolvimento de software sob medida, produtos SaaS próprios e automação com inteligência artificial — cada um com identidade e modelo de negócio próprios, unidos por um DNA técnico compartilhado.</p>
+        <p>Não vendemos ferramenta. Entregamos resultado.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     STATS
+═══════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="sb-item">
+    <div class="sb-num">40+</div>
+    <div class="sb-lbl">Projetos entregues</div>
+  </div>
+  <div class="sb-item">
+    <div class="sb-num">240+</div>
+    <div class="sb-lbl">Fluxos de IA ativos</div>
+  </div>
+  <div class="sb-item">
+    <div class="sb-num">3</div>
+    <div class="sb-lbl">Braços operacionais</div>
+  </div>
+  <div class="sb-item">
+    <div class="sb-num">100%</div>
+    <div class="sb-lbl">Código próprio</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     TRINITY
+═══════════════════════════════════ -->
+<div class="section" style="padding-bottom:0; border-bottom:none;">
+  <canvas class="sec-topo"></canvas>
+  <div class="trinity-header">
+    <div class="eyebrow">02 / Os três braços</div>
+    <p class="trinity-subtext">Cada braço tem identidade, modelo de negócio e público próprios — unidos por tecnologia de excelência e o DNA YGG.</p>
+  </div>
+  <div class="tgrid">
+    <!-- FORGE -->
+    <a class="tc" id="forge" href="forge.html" style="text-decoration:none;color:inherit;display:block;">
+      <div class="tc-num">01 / FORGE</div>
+      <div class="tc-icon">
+        <svg width="52" height="52" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+          <polygon points="67,28 58.5,42.72 41.5,42.72 33,28 41.5,13.28 58.5,13.28" fill="#B3543A"/>
+        </svg>
+      </div>
+      <div class="tc-title" style="color:var(--w)">Ygg Forge</div>
+      <div class="tc-tag" style="color:var(--forge);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">Apps sob medida</div>
+      <p class="tc-desc">Desenvolvemos aplicações completas sob encomenda para empresas industriais e corporativas. O código e o produto são seus — a expertise é nossa. Ciclo consultivo, ticket único, entrega real.</p>
+      <div class="tc-arr" style="color:var(--forge)">↗</div>
+    </a>
+    <!-- CLOUD -->
+    <a class="tc" id="cloud" href="cloud.html" style="text-decoration:none;color:inherit;display:block;">
+      <div class="tc-num">02 / CLOUD</div>
+      <div class="tc-icon">
+        <svg width="52" height="52" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+          <polygon points="67,28 58.5,42.72 41.5,42.72 33,28 41.5,13.28 58.5,13.28" fill="none" stroke="#378ADD" stroke-width="3" stroke-linejoin="miter"/>
+        </svg>
+      </div>
+      <div class="tc-title" style="color:var(--w)">Ygg Cloud</div>
+      <div class="tc-tag" style="color:var(--blue);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">SaaS // MRR</div>
+      <p class="tc-desc">Produtos de software próprios da YGG, vendidos como assinatura mensal. Escalamos receita sem escalar headcount. O IP é nosso; o valor, do cliente. Sereno, vasto, confiável.</p>
+      <div class="tc-arr" style="color:var(--blue)">↗</div>
+    </a>
+    <!-- FLOW -->
+    <a class="tc" id="flow" href="flow.html" style="text-decoration:none;color:inherit;display:block;">
+      <div class="tc-num">03 / FLOW</div>
+      <div class="tc-icon">
+        <svg width="52" height="52" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+          <polygon points="67,28 58.5,42.72 41.5,42.72 33,28 41.5,13.28 58.5,13.28" fill="none" stroke="#5B21B6" stroke-width="3" stroke-linejoin="miter"/>
+        </svg>
+      </div>
+      <div class="tc-title" style="color:var(--w)">Ygg Flow</div>
+      <div class="tc-tag" style="color:var(--flow-tag);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">Automação // IA</div>
+      <p class="tc-desc">Agentes de IA, automações com n8n e integrações entre sistemas. Implementação + sustentação mensal. O braço mais expressivo da YGG — muitos agentes autônomos, coordenados.</p>
+      <div class="tc-arr" style="color:var(--flow-tag)">↗</div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     CTA
+═══════════════════════════════════ -->
+<div class="section cta-section">
+  <div class="si">
+    <div class="cta-wrap">
+      <h2 class="cta-hl">Pronto para conectar sua empresa ao próximo nível?</h2>
+      <div class="cta-btns">
+        <a href="#" class="btn-p">Iniciar um projeto →</a>
+        <a href="#" class="btn-g">Conheça os braços</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer>
+  <a href="#" class="logo">
+    <svg width="30" height="30" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+      <polygon points="67,28 58.5,42.72 41.5,42.72 33,28 41.5,13.28 58.5,13.28" fill="#378ADD"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="miter">
+        <polygon points="45,66 36.5,80.72 19.5,80.72 11,66 19.5,51.28 36.5,51.28"/>
+        <polygon points="89,66 80.5,80.72 63.5,80.72 55,66 63.5,51.28 80.5,51.28"/>
+      </g>
+    </svg>
+    <span class="logo-text" style="font-size:15px;">YGG Group</span>
+  </a>
+  <nav class="fn">
+    <a href="#forge">Forge</a>
+    <a href="#cloud">Cloud</a>
+    <a href="#flow">Flow</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="fcopy">© 2026 YGG GROUP — TODOS OS DIREITOS RESERVADOS</div>
+</footer>
+
+<script>
+// ── Relevo orgânico ANIMADO + reação ao mouse ──
+(function () {
+  const canvas = document.getElementById('topo-canvas');
+  if (!canvas) return;
+  const hero   = canvas.parentElement;
+
+  // ── PRNG / noise helpers ──
+  function hash2(x, y, s) {
+    let h = Math.imul((x|0)+374761393, 1597334677);
+    h = Math.imul(h^(y|0)^(s|0)*2654435761, 2246822519);
+    h ^= h>>>13; h = Math.imul(h,3266489917); h ^= h>>>16;
+    return (h>>>0)/4294967296;
+  }
+  const sm = t => t*t*(3-2*t);
+  const lp = (a,b,t) => a+(b-a)*t;
+  function n2(x,y,s){
+    const i=Math.floor(x),j=Math.floor(y),u=sm(x-i),v=sm(y-j);
+    return lp(lp(hash2(i,j,s),hash2(i+1,j,s),u),lp(hash2(i,j+1,s),hash2(i+1,j+1,s),u),v);
+  }
+  function fbm(x,y,s){ let f=0,a=0.5,fr=1; for(let o=0;o<4;o++){f+=a*n2(x*fr,y*fr,s+o);a*=0.5;fr*=2;} return f; }
+
+  const SEED = 88;
+
+  // ── Mouse state ──
+  let mouseX = -9999, mouseY = -9999;  // pixel coords in canvas space
+  let targetStr = 0, curStr = 0;       // 0→1 hover strength
+
+  hero.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouseX = e.clientX - r.left;
+    mouseY = e.clientY - r.top;
+    targetStr = 1;
+  });
+  hero.addEventListener('mouseleave', () => { targetStr = 0; });
+
+  // ── Noise field with drift + mouse-driven elevation peak ──
+  function field(nx, ny, t, asp, mxF, myF) {
+    const F = 2.6;
+    const ox = t*0.016, oy = t*0.008;
+    const wx = fbm(nx*F+ox,       ny*F+oy,       SEED)   - 0.5;
+    const wy = fbm(nx*F+5.2+ox,   ny*F+1.3+oy,   SEED+1) - 0.5;
+    let   v  = fbm(nx*F+wx*2.4,   ny*F+wy*2.4,   SEED+2);
+
+    // Gaussian elevation hill at cursor → forces contours to bunch around it
+    if (curStr > 0.002) {
+      const dx = nx - mxF, dy = ny - myF;
+      const sig = 0.26;         // influence radius in field coords
+      v += curStr * 0.16 * Math.exp(-(dx*dx + dy*dy) / (2*sig*sig));
+    }
+    return v;
+  }
+
+  // ── HUD coordinate readout (sem crosshair) ──
+  function drawHUD(ctx, W, H) {
+    if (curStr < 0.04) return;
+    const a  = curStr;
+    const cx = mouseX, cy = mouseY;
+    if (cx < 0 || cx > W || cy < 0 || cy > H) return;
+
+    const lat  = (18 + cy/H * 54).toFixed(2);
+    const lng  = (cx/W * 140).toFixed(2);
+    const elev = Math.round(80 + curStr * 180);
+
+    ctx.font          = '10px "JetBrains Mono", monospace';
+    ctx.textAlign     = 'left';
+    ctx.textBaseline  = 'top';
+
+    // Offset label to avoid covering the cursor
+    const lx = cx + 18, ly = cy - 22;
+
+    ctx.fillStyle = `rgba(55,138,221,${(a * 0.72).toFixed(2)})`;
+    ctx.fillText(`${lat}°N // ${lng}°W`, lx, ly);
+    ctx.fillStyle = `rgba(55,138,221,${(a * 0.40).toFixed(2)})`;
+    ctx.fillText(`ELEV +${elev}m`, lx, ly + 14);
+  }
+
+  // ── Main draw ──
+  function topoPalette(){
+    return document.documentElement.getAttribute('data-theme') === 'light'
+      ? { bg:'#FAF9F5', accent:'rgba(29,111,192,0.75)', major:'rgba(23,22,15,0.40)', minor:'rgba(23,22,15,0.20)' }
+      : { bg:'#131313', accent:'rgba(55,138,221,0.72)', major:'rgba(205,205,212,0.46)', minor:'rgba(148,148,156,0.30)' };
+  }
+  function draw(ctx, W, H, t) {
+    const pal = topoPalette();
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const LEVELS = 26, gs = 4, asp = W/H;
+    const cols = Math.ceil(W/gs)+2, rows = Math.ceil(H/gs)+2;
+
+    // Convert mouse px → field coords
+    const mxF = (mouseX/H)*asp;
+    const myF =  mouseY/H;
+
+    const lv = [];
+    for (let j=0; j<rows; j++) {
+      lv[j]=[];
+      for (let i=0; i<cols; i++)
+        lv[j][i] = Math.floor(field((i*gs)/H*asp, (j*gs)/H, t, asp, mxF, myF) * LEVELS);
+    }
+
+    const accL = Math.floor(LEVELS*0.62);
+    for (let j=0; j<rows-1; j++) {
+      for (let i=0; i<cols-1; i++) {
+        const l = lv[j][i];
+        if (l===lv[j][i+1] && l===lv[j+1][i]) continue;
+        if (l===accL || l===accL+4) {
+          ctx.fillStyle=pal.accent;
+          ctx.fillRect(i*gs, j*gs, 1.5, 1.5);
+        } else {
+          const major=(l%5)===0;
+          ctx.fillStyle = major?pal.major:pal.minor;
+          ctx.fillRect(i*gs, j*gs, major?1.3:1, major?1.3:1);
+        }
+      }
+    }
+
+    // Gradient fade (left → transparent)
+    ctx.globalCompositeOperation='destination-in';
+    const grd=ctx.createLinearGradient(0,0,W,0);
+    grd.addColorStop(0,   'rgba(0,0,0,0)');
+    grd.addColorStop(0.18,'rgba(0,0,0,0.05)');
+    grd.addColorStop(0.44,'rgba(0,0,0,0.58)');
+    grd.addColorStop(1,   'rgba(0,0,0,1)');
+    ctx.fillStyle=grd; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';
+
+    // HUD overlay (on top, after masking)
+    drawHUD(ctx, W, H);
+  }
+
+  // ── Loop ──
+  let W=0, H=0, rafId, startT=null, lastDraw=0;
+  const FRAME_MS = 1000/28;
+
+  function resize() {
+    W=canvas.offsetWidth||hero.clientWidth;
+    H=canvas.offsetHeight||hero.clientHeight;
+    canvas.width=W; canvas.height=H;
+  }
+
+  function frame(ts) {
+    rafId = requestAnimationFrame(frame);
+    if (ts-lastDraw < FRAME_MS) return;
+    lastDraw = ts;
+    if (!startT) startT = ts;
+    // Smooth mouse strength
+    curStr += (targetStr - curStr) * 0.04;
+    if (W && H) draw(canvas.getContext('2d'), W, H, (ts-startT)/1000);
+  }
+
+  let rzTimer;
+  new ResizeObserver(()=>{ clearTimeout(rzTimer); rzTimer=setTimeout(resize, 80); }).observe(hero);
+
+  const io = new IntersectionObserver(e=>{
+    if (e[0].isIntersecting) { cancelAnimationFrame(rafId); rafId=requestAnimationFrame(frame); }
+    else cancelAnimationFrame(rafId);
+  });
+  io.observe(canvas);
+
+  function init() { resize(); cancelAnimationFrame(rafId); rafId=requestAnimationFrame(frame); }
+  if (document.readyState==='complete') init();
+  else window.addEventListener('load', init);
+})();
+
+// ── Topografia de seção (eco estático do hero) + reveal dos stats ──
+(function () {
+  function hash2(x,y,s){let h=Math.imul((x|0)+374761393,1597334677);h=Math.imul(h^(y|0)^(s|0)*2654435761,2246822519);h^=h>>>13;h=Math.imul(h,3266489917);h^=h>>>16;return (h>>>0)/4294967296;}
+  const sm=t=>t*t*(3-2*t), lp=(a,b,t)=>a+(b-a)*t;
+  function n2(x,y,s){const i=Math.floor(x),j=Math.floor(y),u=sm(x-i),v=sm(y-j);return lp(lp(hash2(i,j,s),hash2(i+1,j,s),u),lp(hash2(i,j+1,s),hash2(i+1,j+1,s),u),v);}
+  function fbm(x,y,s){let f=0,a=.5,fr=1;for(let o=0;o<4;o++){f+=a*n2(x*fr,y*fr,s+o);a*=.5;fr*=2;}return f;}
+  const SEED=88;
+  function field(nx,ny,asp){const F=2.6;const wx=fbm(nx*F,ny*F,SEED)-.5;const wy=fbm(nx*F+5.2,ny*F+1.3,SEED+1)-.5;return fbm(nx*F+wx*2.4,ny*F+wy*2.4,SEED+2);}
+  function render(canvas){
+    const r=canvas.getBoundingClientRect();
+    const W=Math.max(1,Math.round(r.width)), H=Math.max(1,Math.round(r.height));
+    if(!W||!H) return;
+    canvas.width=W; canvas.height=H;
+    const ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,W,H);
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    const accentC = light ? 'rgba(29,111,192,0.65)' : 'rgba(55,138,221,0.6)';
+    const majorC  = light ? 'rgba(23,22,15,0.34)'   : 'rgba(205,205,212,0.4)';
+    const minorC  = light ? 'rgba(23,22,15,0.16)'   : 'rgba(148,148,156,0.26)';
+    const LEVELS=26, gs=5, asp=W/H;
+    const cols=Math.ceil(W/gs)+2, rows=Math.ceil(H/gs)+2;
+    const lv=[];
+    for(let j=0;j<rows;j++){lv[j]=[];for(let i=0;i<cols;i++)lv[j][i]=Math.floor(field((i*gs)/H*asp,(j*gs)/H,asp)*LEVELS);}
+    const accL=Math.floor(LEVELS*0.62);
+    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+      const l=lv[j][i];
+      if(l===lv[j][i+1]&&l===lv[j+1][i])continue;
+      if(l===accL||l===accL+4){ctx.fillStyle=accentC;ctx.fillRect(i*gs,j*gs,1.5,1.5);}
+      else{const major=(l%5)===0;ctx.fillStyle=major?majorC:minorC;ctx.fillRect(i*gs,j*gs,major?1.3:1,major?1.3:1);}
+    }
+  }
+  function paintAll(){document.querySelectorAll('canvas.sec-topo').forEach(render);}
+  window.YGGRepaintTopo = paintAll;
+  let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(paintAll,160);});
+  if(document.readyState!=='loading')paintAll(); else document.addEventListener('DOMContentLoaded',paintAll);
+  window.addEventListener('load',paintAll);
+
+  // stats reveal
+  const items=document.querySelectorAll('.sb-item');
+  if('IntersectionObserver' in window && items.length){
+    const io=new IntersectionObserver((es)=>{es.forEach((e)=>{if(e.isIntersecting){const all=[...items];const idx=all.indexOf(e.target);setTimeout(()=>e.target.classList.add('in'), idx*110);io.unobserve(e.target);}});},{threshold:.4});
+    items.forEach(it=>io.observe(it));
+  } else { items.forEach(it=>it.classList.add('in')); }
+})();
+</script>
+<script>
+// ── Nav mobile toggle ──
+(function () {
+  const btn  = document.getElementById('navToggle');
+  const menu = document.getElementById('navMenu');
+  if (!btn || !menu) return;
+  function close() {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function () {
+    const isOpen = menu.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', close);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 768) close();
+  });
+})();
+</script>
+<script>
+// ── Theme toggle (dark/light) ──
+(function () {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  function isLight(){ return document.documentElement.getAttribute('data-theme') === 'light'; }
+  function reflect(){ btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false'); }
+  function apply(theme){
+    var root = document.documentElement;
+    root.classList.add('theme-switching');
+    if (theme === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    void root.offsetHeight;
+    try { localStorage.setItem('ygg-theme', theme); } catch(e) {}
+    reflect();
+    if (window.YGGRepaintTopo) window.YGGRepaintTopo();
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ root.classList.remove('theme-switching'); });
+    });
+  }
+  btn.addEventListener('click', function () {
+    apply(isLight() ? 'dark' : 'light');
+  });
+  reflect();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+/* ============================================================
+   YGG GROUP — colors_and_type.css
+   Foundational design tokens: color + typography
+   ------------------------------------------------------------
+   Fonts: Archivo Black (display/headlines/logo) + Inter (body/UI) — self-hosted
+          from fonts/. JetBrains Mono (data) — Google Fonts CDN.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/ArchivoBlack-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/Inter_18pt-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/Inter_18pt-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/Inter_18pt-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/Inter_24pt-Bold.woff2') format('woff2');
+}
+
+:root {
+  /* ---------- BRAND PALETTE (the only colors allowed) ---------- */
+  --ygg-black:        #1A1A1A;  /* text, base */
+  --ygg-blue:         #1E3A8A;  /* primary accent, CTAs */
+  --ygg-purple:       #5B21B6;  /* secondary accent — IA / futurism */
+  --ygg-white:        #FFFFFF;
+  --ygg-gray-light:   #E8E8E8;  /* light gray — borders, fills */
+  --ygg-gray-mid:     #6B6B6B;  /* mid gray — secondary text */
+
+  /* Dark-mode specifics */
+  --ygg-dark-bg:      #1A1A1A;  /* dark surface */
+  --ygg-apex-blue:    #378ADD;  /* light apex blue (dark mode accent) */
+
+  /* ---------- DERIVED NEUTRALS (oklch, harmonious with palette) ---------- */
+  --ygg-gray-50:   #FAFAFA;
+  --ygg-gray-100:  #F4F4F5;
+  --ygg-gray-200:  #E8E8E8;
+  --ygg-gray-300:  #D4D4D4;
+  --ygg-gray-400:  #A1A1A1;
+  --ygg-gray-500:  #6B6B6B;
+  --ygg-gray-600:  #525252;
+  --ygg-gray-700:  #3A3A3A;
+  --ygg-gray-800:  #262626;
+  --ygg-gray-900:  #1A1A1A;
+
+  /* Tints used sparingly for soft surfaces (flat, no gradients) */
+  --ygg-blue-tint:    #EEF1F8;  /* faint blue wash for callouts */
+  --ygg-purple-tint:  #F1ECF9;  /* faint purple wash for AI callouts */
+
+  /* ---------- SEMANTIC COLOR ROLES ---------- */
+  --fg-1: var(--ygg-black);      /* primary text */
+  --fg-2: var(--ygg-gray-500);   /* secondary text */
+  --fg-3: var(--ygg-gray-400);   /* tertiary / disabled */
+  --fg-on-dark: var(--ygg-white);
+  --fg-on-dark-2: #B4B4B8;
+
+  --bg-1: var(--ygg-white);      /* page */
+  --bg-2: var(--ygg-gray-50);    /* subtle raised */
+  --bg-3: var(--ygg-gray-100);   /* sunken / fills */
+  --bg-dark: var(--ygg-dark-bg);
+
+  --border-1: var(--ygg-gray-200);
+  --border-2: var(--ygg-gray-300);
+  --border-strong: var(--ygg-black);
+
+  --accent:        var(--ygg-blue);
+  --accent-hover:  #182E6E;      /* blue darkened ~12% for hover */
+  --accent-press:  #122356;      /* blue darkened further for press */
+  --accent-2:      var(--ygg-purple);
+  --accent-2-hover:#4A1A93;
+
+  --focus-ring: #378ADD;         /* apex blue for focus outlines */
+
+  /* ---------- TYPE FAMILIES ---------- */
+  --font-display: 'Archivo Black', system-ui, sans-serif;  /* headlines, logo */
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---------- TYPE SCALE (1.25 major-third-ish, tuned) ---------- */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  30px;
+  --text-3xl:  38px;
+  --text-4xl:  48px;
+  --text-5xl:  64px;
+  --text-6xl:  84px;
+
+  --leading-tight:   1.05;
+  --leading-snug:    1.2;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-caps:   0.12em;  /* uppercase eyebrows / labels */
+
+  /* ---------- SPACING (4px base) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* ---------- RADII (straight-cornered brand → small radii only) ---------- */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-pill: 999px;  /* used rarely, for status dots/tags */
+
+  /* ---------- BORDERS ---------- */
+  --border-hairline: 1px solid var(--border-1);
+  --border-default:  1px solid var(--border-2);
+
+  /* ---------- SHADOWS (flat brand → restrained, no heavy/glow) ---------- */
+  --shadow-none: none;
+  --shadow-sm:  0 1px 2px rgba(26,26,26,0.06);
+  --shadow-md:  0 2px 8px rgba(26,26,26,0.08);
+  --shadow-lg:  0 8px 28px rgba(26,26,26,0.10);
+
+  /* ---------- MOTION ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);     /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* @kind other */
+  --dur-fast: 120ms;   /* @kind other */
+  --dur-base: 200ms;   /* @kind other */
+  --dur-slow: 360ms;   /* @kind other */
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES
+   ============================================================ */
+.ygg-display {
+  font-family: var(--font-display);
+  font-weight: 400; /* Archivo Black is single-weight 900-feel */
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+
+.ygg-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--accent);
+}
+
+h1, .ygg-h1 { font-family: var(--font-display); font-size: var(--text-5xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); color: var(--fg-1); margin: 0; }
+h2, .ygg-h2 { font-family: var(--font-display); font-size: var(--text-3xl); line-height: var(--leading-snug); letter-spacing: var(--tracking-tight); color: var(--fg-1); margin: 0; }
+h3, .ygg-h3 { font-family: var(--font-body); font-weight: 700; font-size: var(--text-xl); line-height: var(--leading-snug); color: var(--fg-1); margin: 0; }
+h4, .ygg-h4 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-md); line-height: var(--leading-snug); color: var(--fg-1); margin: 0; }
+
+p, .ygg-body { font-family: var(--font-body); font-weight: 400; font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--fg-1); }
+.ygg-body-lg { font-family: var(--font-body); font-weight: 400; font-size: var(--text-lg); line-height: var(--leading-relaxed); color: var(--fg-1); }
+.ygg-small { font-family: var(--font-body); font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--fg-2); }
+.ygg-label { font-family: var(--font-body); font-weight: 600; font-size: var(--text-sm); color: var(--fg-1); }
+.ygg-caption { font-family: var(--font-body); font-size: var(--text-xs); color: var(--fg-2); }
+
+code, .ygg-code { font-family: var(--font-mono); font-size: 0.92em; color: var(--accent); background: var(--bg-3); padding: 0.1em 0.36em; border-radius: var(--radius-sm); }

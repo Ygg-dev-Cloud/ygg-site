@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>(function(){try{var t=localStorage.getItem('ygg-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<title>Ygg Cloud — SaaS // MRR · YGG Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Archivo+Black&family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img, svg, canvas { display: block; }
+
+/* ── TOKENS ── */
+:root {
+  --abyss:  #0F141B;
+  --abyss2: #1A222C;
+  --abyss3: #141C25;
+  --ln:     #1E2830;
+  --ln2:    #243040;
+  --w:      #E6EEF6;
+  --blue:   #378ADD;
+  --g1:     #3D4F5E;
+  --g2:     #7E93A8;
+  --g3:     #A9BCCF;
+  --mono:   'JetBrains Mono', monospace;
+  --disp:   'Outfit', sans-serif;
+  --body:   'Archivo', sans-serif;
+
+  /* page-level surfaces (theme-reactive) */
+  --hero-bg: #04060b;
+  --hero-gradient-bg:
+    radial-gradient(58% 52% at 50% 46%, rgba(4,8,14,.50) 0%, transparent 72%),
+    linear-gradient(to bottom, rgba(4,8,14,.62) 0%, transparent 22%, transparent 60%, rgba(4,8,14,.85) 100%);
+  --nav-bg: rgba(15,20,27,.95);
+}
+
+/* ── LIGHT MODE ── */
+html[data-theme="light"] {
+  --abyss:  #F3F7FB;
+  --abyss2: #E7F0F9;
+  --abyss3: #EAF1F8;
+  --ln:     #DCE6F0;
+  --ln2:    #C9D9E8;
+  --w:      #10202E;
+  --blue:   #1D6FC0;
+  --g1:     #B7C4D1;
+  --g2:     #5C7185;
+  --g3:     #3A4F62;
+  --hero-bg: #F3F7FB;
+  --hero-gradient-bg:
+    radial-gradient(58% 52% at 50% 46%, rgba(243,247,251,.40) 0%, transparent 72%),
+    linear-gradient(to bottom, rgba(243,247,251,.55) 0%, transparent 22%, transparent 60%, rgba(243,247,251,.92) 100%);
+  --nav-bg: rgba(243,247,251,.92);
+}
+
+/* switching themes: kill all transitions for one frame so nothing can get
+   stuck mid-interpolation on a var()-driven color/background swap */
+html.theme-switching, html.theme-switching * { transition: none !important; }
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--abyss);
+  color: var(--w);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── accessibility: keyboard focus ── */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ── nav mobile toggle (hidden ≥769px) ── */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-left: auto;
+  cursor: pointer;
+  z-index: 21;
+}
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--w);
+  transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ══ NAV ══ */
+.nav {
+  display: flex;
+  align-items: center;
+  padding: 18px 60px;
+  border-bottom: 1px solid var(--ln);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--g2);
+  text-decoration: none;
+  transition: color .2s;
+  flex-shrink: 0;
+}
+.nav-back:hover { color: var(--blue); }
+.nav-sep { width: 1px; height: 22px; background: var(--ln); margin: 0 24px; flex-shrink: 0; }
+.nav-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.nav-brand-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-brand-name {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -.01em;
+  color: var(--w);
+  line-height: 1;
+}
+.nav-brand-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  line-height: 1;
+}
+.nav-menu { display: flex; align-items: center; gap: 28px; margin-left: auto; }
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.nl {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--g2);
+  text-decoration: none;
+  letter-spacing: .01em;
+  transition: color .2s;
+}
+.nl:hover { color: var(--w); }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 22px;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: .01em;
+  transition: background .2s;
+}
+.nav-cta:hover { background: #4A9AED; }
+
+/* ── theme toggle ── */
+.theme-toggle {
+  display: inline-flex; align-items: center;
+  background: transparent; border: none; padding: 0;
+  margin-right: 6px; cursor: pointer; flex-shrink: 0;
+}
+.tt-track {
+  position: relative; width: 38px; height: 21px;
+  background: var(--ln2); border: 1px solid var(--ln2);
+  border-radius: 11px; transition: background .25s, border-color .25s;
+}
+.tt-knob {
+  position: absolute; top: 2px; left: 2px; width: 15px; height: 15px;
+  border-radius: 50%; background: var(--blue);
+  transition: transform .25s cubic-bezier(.22,1,.36,1), background .25s;
+}
+html[data-theme="light"] .tt-knob { transform: translateX(17px); }
+
+/* ══ HERO ══ */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  border-bottom: 1px solid var(--ln);
+  overflow: hidden;
+  background: var(--hero-bg);
+}
+.hero-bg-img { display: none; }
+/* Cloud emblem (favicon reduzido) — centerpiece do hero */
+.hero-emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+.hero-emblem::before {
+  content: "";
+  position: absolute;
+  width: 300px; height: 300px;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(55,138,221,.32) 0%, rgba(55,138,221,.10) 40%, transparent 68%);
+  filter: blur(10px);
+  z-index: -1;
+  pointer-events: none;
+}
+.cloud-mark {
+  width: 156px; height: 156px;
+  filter: drop-shadow(0 10px 38px rgba(55,138,221,.55));
+  animation: emblemFloat 7s ease-in-out infinite;
+}
+.cloud-mark svg { width: 100%; height: 100%; display: block; }
+@keyframes emblemFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-mark { animation: none; }
+}
+/* fundo Three.js — superfície de pontos (dotted surface) */
+#dotted-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+#dotted-surface canvas { display: block; width: 100% !important; height: 100% !important; }
+/* transição suave do hero (#1A1A1A) para o resto da página (--abyss) */
+.hero-edge-blend {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--abyss));
+  z-index: 6;
+  pointer-events: none;
+}
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-gradient-bg);
+  z-index: 3;
+  pointer-events: none;
+}
+/* (caustics + véu removidos — substituídos pelo fundo WebGL #deep-current) */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4%;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+.hero-hl {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: clamp(48px, 7vw, 108px);
+  line-height: .92;
+  letter-spacing: -.04em;
+  color: var(--w);
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+.hero-hl em { font-style: normal; color: var(--blue); }
+.hero-sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--g3);
+  max-width: 52ch;
+}
+.hero-btns { display: flex; align-items: center; gap: 12px; margin-top: 32px; }
+.btn-prim {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 30px;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: .01em;
+  transition: background .2s;
+}
+.btn-prim:hover { background: #4A9AED; }
+.btn-sec {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 30px;
+  background: transparent;
+  color: var(--g3);
+  font-family: var(--body);
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid var(--ln);
+  letter-spacing: .01em;
+  transition: color .2s, border-color .2s;
+}
+.btn-sec:hover { color: var(--w); border-color: var(--blue); }
+.hero-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 80px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--abyss);
+}
+.hf-corner {
+  width: 10px;
+  height: 10px;
+  border-bottom: 1px solid var(--blue);
+  border-left: 1px solid var(--blue);
+  flex-shrink: 0;
+}
+.hf-lbl {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--g1);
+}
+.hf-stats { display: flex; gap: 40px; margin-left: auto; }
+.hf-s { display: flex; flex-direction: column; gap: 2px; }
+.hf-sn {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--blue);
+  letter-spacing: .02em;
+  line-height: 1;
+}
+.hf-sl {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--g1);
+}
+
+/* ══ MARQUEE ══ */
+.marquee { background: var(--blue); padding: 12px 0; overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: tick 22s linear infinite; }
+.marquee-track span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 0 22px;
+}
+.marquee-track .sep { color: rgba(255,255,255,.3); padding: 0 2px; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ══ GENERIC SECTION ══ */
+.section { border-bottom: 1px solid var(--ln); }
+.si { max-width: 1440px; margin: 0 auto; padding: 88px 80px; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 52px;
+}
+.eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--blue); flex-shrink: 0; }
+
+/* ══ CONCEITO ══ */
+.conceito-section { background: var(--abyss3); position: relative; overflow: hidden; }
+.conceito-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.conceito-hl {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: clamp(38px, 4.2vw, 60px);
+  line-height: .94;
+  letter-spacing: -.03em;
+}
+.conceito-hl em { font-style: normal; color: var(--blue); }
+.depth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  border: 1px solid rgba(55,138,221,.3);
+  padding: 7px 14px;
+  margin-top: 32px;
+}
+.depth-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+.conceito-body { font-size: 16px; line-height: 1.72; color: var(--g2); }
+.conceito-body p + p { margin-top: 18px; }
+.sonar-strip { width: 100%; height: 200px; display: block; margin-top: 56px; }
+
+/* ══ SOLUÇÕES (grid 2×2) ══ */
+.sol-section { background: var(--abyss); }
+.sol-header { margin-bottom: 56px; max-width: 52ch; }
+.sol-hl {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: .94;
+  letter-spacing: -.03em;
+  margin-bottom: 22px;
+}
+.sol-hl em { font-style: normal; color: var(--blue); }
+.sol-sub { font-size: 15px; line-height: 1.65; color: var(--g2); max-width: 56ch; }
+.sol-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--ln);
+}
+.sol-card {
+  display: flex;
+  flex-direction: column;
+  padding: 44px;
+  border-right: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+  transition: background .25s;
+}
+.sol-card:nth-child(2n) { border-right: none; }
+.sol-card:nth-child(n+3) { border-bottom: none; }
+.sol-card:hover { background: rgba(55,138,221,.03); }
+.sol-card-title {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -.01em;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.sol-card-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--g2);
+  max-width: 38ch;
+}
+.sol-card-illu {
+  margin-top: auto;
+  padding-top: 32px;
+  height: 180px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sol-card-illu svg { width: 100%; max-width: 260px; height: auto; max-height: 150px; }
+.sol-card-link {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  text-decoration: none;
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .2s;
+  border-bottom: 1px solid rgba(55,138,221,.25);
+  padding-bottom: 3px;
+  align-self: flex-start;
+}
+.sol-card-link:hover { color: #4A9AED; border-color: #4A9AED; }
+
+/* crosses decorativas nos cantos do grid */
+.sol-crosses {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  margin-top: -1px;
+}
+.sol-cross {
+  width: 14px;
+  height: 14px;
+  position: relative;
+}
+.sol-cross::before, .sol-cross::after {
+  content: '';
+  position: absolute;
+}
+.sol-cross::before { width: 1px; height: 100%; left: 50%; transform: translateX(-50%); background: rgba(55,138,221,.3); }
+.sol-cross::after { height: 1px; width: 100%; top: 50%; transform: translateY(-50%); background: rgba(55,138,221,.3); }
+
+/* ══ PLATAFORMA ══ */
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ln);
+}
+.feat {
+  padding: 52px 44px;
+  border-right: 1px solid var(--ln);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: background .25s;
+}
+.feat:last-child { border-right: none; }
+.feat:hover { background: rgba(55,138,221,.04); }
+.feat-n {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--blue);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.feat-ico { width: 44px; height: 44px; flex-shrink: 0; }
+.feat-title {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+.feat-desc { font-size: 14.5px; line-height: 1.65; color: var(--g2); }
+
+/* ══ PLANOS ══ */
+.pricing-header { margin-bottom: 48px; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--ln);
+}
+.plan {
+  padding: 52px 44px;
+  border-right: 1px solid var(--ln);
+  display: flex;
+  flex-direction: column;
+}
+.plan:last-child { border-right: none; }
+.plan.featured { background: var(--abyss2); }
+.plan-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  border: 1px solid rgba(55,138,221,.35);
+  padding: 4px 10px;
+  display: inline-block;
+  margin-bottom: 32px;
+  align-self: flex-start;
+}
+.plan-name {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -.01em;
+  margin-bottom: 6px;
+}
+.plan-desc { font-size: 13.5px; color: var(--g2); line-height: 1.5; margin-bottom: 36px; }
+.plan-price { display: flex; align-items: baseline; gap: 5px; margin-bottom: 5px; }
+.plan-cur { font-family: var(--mono); font-size: 15px; color: var(--g2); padding-bottom: 6px; }
+.plan-amt {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.plan-per { font-family: var(--mono); font-size: 11px; color: var(--g2); letter-spacing: .06em; padding-bottom: 6px; }
+.plan-note { font-family: var(--mono); font-size: 10px; color: var(--g1); margin-bottom: 36px; }
+.plan-hr { height: 1px; background: var(--ln); margin-bottom: 32px; }
+.plan-feats { display: flex; flex-direction: column; gap: 13px; margin-bottom: 44px; flex: 1; }
+.plan-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 13.5px;
+  color: var(--g3);
+  line-height: 1.45;
+}
+.plan-feat::before { content: '—'; font-family: var(--mono); color: var(--blue); flex-shrink: 0; }
+.plan-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 22px;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: .01em;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.plan-cta.outline { border: 1px solid var(--ln); color: var(--g2); background: transparent; }
+.plan-cta.outline:hover { border-color: var(--blue); color: var(--w); }
+.plan-cta.fill { background: var(--blue); color: #fff; border: 1px solid var(--blue); }
+.plan-cta.fill:hover { background: #4A9AED; border-color: #4A9AED; }
+
+/* ══ STATS ══ */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--ln);
+}
+.sb { padding: 52px 44px; border-right: 1px solid var(--ln); }
+.sb:last-child { border-right: none; }
+.sb-n {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.sb-n em { font-style: normal; color: var(--blue); }
+.sb-l {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--g2);
+  margin-top: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ══ CTA ══ */
+.cta-section { background: var(--abyss3); }
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+.cta-hl {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: clamp(34px, 4vw, 58px);
+  letter-spacing: -.03em;
+  line-height: .94;
+  max-width: 20ch;
+}
+.cta-hl em { font-style: normal; color: var(--blue); }
+.cta-btns { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; flex-shrink: 0; }
+
+/* ══ FOOTER ══ */
+footer {
+  padding: 36px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.foot-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.foot-brand-name { font-family: var(--disp); font-weight: 600; font-size: 14px; color: var(--w); }
+.foot-brand-tag { font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.fn { display: flex; gap: 24px; }
+.fn a { font-size: 12.5px; color: var(--g2); text-decoration: none; transition: color .2s; }
+.fn a:hover { color: var(--w); }
+.fcopy { font-family: var(--mono); font-size: 10px; color: var(--g1); letter-spacing: .06em; }
+
+/* ══ RESPONSIVE — TABLET (≤1024px) ══ */
+@media (max-width: 1024px) {
+  .nav { padding: 18px 40px; }
+  .hero-foot { padding: 14px 40px; }
+  .si { padding: 72px 40px; }
+  .conceito-grid { gap: 48px; }
+  footer { padding: 32px 40px; }
+}
+
+/* ══ RESPONSIVE — MOBILE (≤768px) ══ */
+@media (max-width: 768px) {
+  /* nav → hamburger */
+  .nav { padding: 14px 20px; }
+  .nav-sep { margin: 0 14px; }
+  .nav-toggle { display: flex; }
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-left: 0;
+    background: var(--abyss);
+    border-bottom: 1px solid var(--ln);
+    box-shadow: 0 16px 32px -16px rgba(0,0,0,.6);
+    z-index: 20;
+  }
+  .nav-menu.open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+  .nl { padding: 15px 20px; border-top: 1px solid var(--ln); }
+  .nav-cta { margin: 16px 20px; justify-content: center; }
+  .theme-toggle { padding: 15px 20px; margin: 0; border-top: 1px solid var(--ln); width: 100%; justify-content: flex-start; }
+
+  /* hero */
+  .hero-hl { font-size: clamp(36px, 10vw, 58px); }
+  .hero-sub { font-size: 14.5px; }
+  .cloud-mark { width: 112px; height: 112px; }
+  .hero-foot { flex-wrap: wrap; row-gap: 12px; padding: 16px 20px; }
+  .hf-lbl { font-size: 8.5px; }
+  .hf-stats { margin-left: 0; width: 100%; justify-content: space-between; gap: 16px; }
+
+  /* section rhythm */
+  .si { padding: 56px 20px; }
+  .eyebrow { margin-bottom: 36px; }
+
+  /* conceito: 2 col → 1 col */
+  .conceito-grid { grid-template-columns: 1fr; gap: 36px; }
+  .conceito-hl { font-size: clamp(30px, 8vw, 44px); }
+
+  /* soluções: 2×2 → 1 col */
+  .sol-grid { grid-template-columns: 1fr; }
+  .sol-card:nth-child(n+1) { border-right: none; border-bottom: 1px solid var(--ln); }
+  .sol-card:last-child { border-bottom: none; }
+
+  /* plataforma: 3 → 1 col */
+  .feat-grid { grid-template-columns: 1fr; }
+  .feat { border-right: none; border-bottom: 1px solid var(--ln); }
+  .feat:last-child { border-bottom: none; }
+
+  /* planos: 3 → 1 col */
+  .pricing-grid { grid-template-columns: 1fr; }
+  .plan { border-right: none; border-bottom: 1px solid var(--ln); }
+  .plan:last-child { border-bottom: none; }
+
+  /* stats: 4 → 2 col */
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .sb { padding: 32px 24px; }
+  .sb:nth-child(odd) { border-right: 1px solid var(--ln); }
+  .sb:nth-child(even) { border-right: none; }
+  .sb:nth-child(-n+2) { border-bottom: 1px solid var(--ln); }
+  .sb:nth-child(n+3) { border-bottom: none; }
+  .sb-n { font-size: 42px; }
+
+  /* cta */
+  .cta-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .cta-btns { align-items: flex-start; }
+  .cta-hl { font-size: clamp(28px, 8vw, 42px); }
+
+  /* footer */
+  footer { flex-direction: column; align-items: flex-start; padding: 32px 20px; gap: 18px; }
+  .fn { flex-wrap: wrap; gap: 12px 20px; }
+}
+
+/* ══ RESPONSIVE — SMALL MOBILE (≤420px) ══ */
+@media (max-width: 420px) {
+  .hero-hl { font-size: clamp(30px, 11vw, 42px); }
+  .stats-bar { grid-template-columns: 1fr; }
+  .sb:nth-child(n+1) { border-right: none; border-bottom: 1px solid var(--ln); }
+  .sb:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ NAV ════════════════════ -->
+<nav class="nav">
+  <a href="index.html" class="nav-back">← YGG Group</a>
+  <div class="nav-sep"></div>
+  <a href="#" class="nav-brand">
+    <svg width="28" height="28" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+      <polygon points="67,28 58.5,42.72 41.5,42.72 33,28 41.5,13.28 58.5,13.28" fill="none" stroke="#378ADD" stroke-width="4" stroke-linejoin="miter"></polygon>
+    </svg>
+    <div class="nav-brand-label">
+      <span class="nav-brand-name">Ygg Cloud</span>
+      <span class="nav-brand-tag">SAAS // MRR</span>
+    </div>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-menu" id="navMenu">
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+      <span class="tt-track"><span class="tt-knob"></span></span>
+    </button>
+    <div class="nav-links">
+      <a href="#produto" class="nl">Produto</a>
+      <a href="#precos" class="nl">Preços</a>
+      <a href="#sobre" class="nl">Sobre</a>
+      <a href="index.html" class="nl" style="color:var(--g1);">YGG Group</a>
+    </div>
+    <a href="#precos" class="nav-cta">Começar grátis →</a>
+  </div>
+</nav>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<div class="hero">
+  <div id="dotted-surface"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-edge-blend"></div>
+  <div class="hero-overlay">
+    <div class="hero-emblem">
+      <div class="cloud-mark" id="cloud-mark" role="img" aria-label="Ygg Cloud — Baleia"></div>
+    </div>
+    <div class="hero-eyebrow">02 / Cloud · SaaS // MRR</div>
+    <h1 class="hero-hl">Sereno por fora, <em>vasto</em> por dentro.</h1>
+    <p class="hero-sub">Receita recorrente que cresce sozinha — sem escalar headcount.</p>
+    <div class="hero-btns">
+      <a href="#precos" class="btn-prim">Ver planos →</a>
+      <a href="#produto" class="btn-sec">Como funciona</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero-foot">
+  <div class="hf-corner"></div>
+  <span class="hf-lbl">CLOUD · PRODUTO YGG — SAAS · MRR · CRESCIMENTO RECORRENTE</span>
+  <div class="hf-stats">
+    <div class="hf-s"><div class="hf-sn">240+</div><div class="hf-sl">Assinantes</div></div>
+    <div class="hf-s"><div class="hf-sn">99,9%</div><div class="hf-sl">Uptime</div></div>
+    <div class="hf-s"><div class="hf-sn">R$0</div><div class="hf-sl">Setup fee</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════ MARQUEE ════════════════════ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>YGG CLOUD</span><span class="sep">●</span>
+    <span>SAAS // MRR</span><span class="sep">●</span>
+    <span>RECEITA RECORRENTE</span><span class="sep">●</span>
+    <span>PRODUTO PRÓPRIO</span><span class="sep">●</span>
+    <span>SELF-SERVE</span><span class="sep">●</span>
+    <span>SEM SETUP FEE</span><span class="sep">●</span>
+    <span>ESCALA SEM HEADCOUNT</span><span class="sep">●</span>
+    <span>IP NOSSO · VALOR DO CLIENTE</span><span class="sep">●</span>
+    <span>YGG CLOUD</span><span class="sep">●</span>
+    <span>SAAS // MRR</span><span class="sep">●</span>
+    <span>RECEITA RECORRENTE</span><span class="sep">●</span>
+    <span>PRODUTO PRÓPRIO</span><span class="sep">●</span>
+    <span>SELF-SERVE</span><span class="sep">●</span>
+    <span>SEM SETUP FEE</span><span class="sep">●</span>
+    <span>ESCALA SEM HEADCOUNT</span><span class="sep">●</span>
+    <span>IP NOSSO · VALOR DO CLIENTE</span><span class="sep">●</span>
+  </div>
+</div>
+
+<!-- ════════════════════ CONCEITO ════════════════════ -->
+<div class="section conceito-section">
+  <div class="si">
+    <div class="eyebrow">01 / Conceito</div>
+    <div class="conceito-grid">
+      <div>
+        <h2 class="conceito-hl">
+          Profundo<br>
+          como o <em>oceano.</em><br>
+          Quieto como<br>
+          a superfície.
+        </h2>
+        <div class="depth-pill">DEPTH −240M · MRR ESTÁVEL</div>
+      </div>
+      <div class="conceito-body">
+        <p>O Ygg Cloud é a plataforma SaaS da YGG — um produto que se move devagar e nunca trava. A jubarte é imensa e silenciosa: assim também é a infraestrutura que sustenta receita recorrente.</p>
+        <p>Enquanto outras soluções vendem "leveza" de startup, o Cloud entrega profundidade. Sereno por fora, com toda a complexidade de MRR, ARR, churn e comissões resolvida embaixo — invisível ao usuário, presente nos resultados.</p>
+        <p>Não vendemos SaaS de prateleira. Entregamos o modelo de negócio completo: da captação à retenção, em assinatura recorrente que cresce por conta própria.</p>
+      </div>
+    </div>
+    <canvas class="sonar-strip" id="sonar-canvas"></canvas>
+  </div>
+</div>
+
+<!-- ════════════════════ SOLUÇÕES ════════════════════ -->
+<div class="section sol-section" id="solucoes">
+  <div class="si">
+    <div class="eyebrow">02 / Soluções</div>
+    <div class="sol-header">
+      <h2 class="sol-hl">Receita recorrente,<br><em>engenharia</em> real.</h2>
+      <p class="sol-sub">Da captação à retenção — cada camada do Cloud resolve uma parte do modelo SaaS. Sem gambiarra, sem integrações paralelas.</p>
+    </div>
+    <div class="sol-grid">
+
+      <div class="sol-card">
+        <div class="sol-card-title">Gestão de assinaturas</div>
+        <p class="sol-card-desc">Ciclo completo de billing, upgrades, downgrades e cancelamentos — com lógica de prorrateio automática e zero intervenção manual.</p>
+        <div class="sol-card-illu" id="illu-integration"></div>
+        <a href="#" class="sol-card-link">Saiba mais</a>
+      </div>
+
+      <div class="sol-card">
+        <div class="sol-card-title">Automação de cobrança</div>
+        <p class="sol-card-desc">Cobrança recorrente com retry inteligente, gestão de inadimplência e notificações automáticas — MRR protegido em cada ciclo.</p>
+        <div class="sol-card-illu" id="illu-automation"></div>
+        <a href="#" class="sol-card-link">Saiba mais</a>
+      </div>
+
+      <div class="sol-card">
+        <div class="sol-card-title">Analytics e métricas SaaS</div>
+        <p class="sol-card-desc">MRR, ARR, churn, LTV, CAC — todas as métricas que importam, calculadas em tempo real, sem planilha nem BI externo.</p>
+        <div class="sol-card-illu" id="illu-data"></div>
+        <a href="#" class="sol-card-link">Saiba mais</a>
+      </div>
+
+      <div class="sol-card">
+        <div class="sol-card-title">Arquitetura multi-produto</div>
+        <p class="sol-card-desc">Lance múltiplos produtos SaaS na mesma infraestrutura. Cada um com seu plano, billing e dashboard — sem duplicar código.</p>
+        <div class="sol-card-illu" id="illu-architecture"></div>
+        <a href="#" class="sol-card-link">Saiba mais</a>
+      </div>
+
+    </div>
+    <div class="sol-crosses">
+      <div class="sol-cross"></div>
+      <div class="sol-cross"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ PLATAFORMA ════════════════════ -->
+<div class="section" id="produto">
+  <div class="si">
+    <div class="eyebrow">03 / Plataforma</div>
+    <div class="feat-grid">
+
+      <div class="feat">
+        <div class="feat-n">01 / MRR NATIVO</div>
+        <svg class="feat-ico" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="42" height="42" stroke="#378ADD" stroke-width="1"></rect>
+          <polyline points="6,32 16,20 24,26 38,10" stroke="#378ADD" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+          <circle cx="38" cy="10" r="2.5" fill="#378ADD"></circle>
+          <line x1="6" y1="36" x2="38" y2="36" stroke="#378ADD" stroke-width="1" stroke-dasharray="2 3"></line>
+        </svg>
+        <div class="feat-title">Dashboard MRR desde o dia 1</div>
+        <p class="feat-desc">Métricas de receita recorrente — MRR, ARR, churn, LTV — disponíveis desde o primeiro assinante. Sem configuração extra, sem integrações paralelas.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-n">02 / SELF-SERVE</div>
+        <svg class="feat-ico" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="22,3 41,14 41,30 22,41 3,30 3,14" stroke="#378ADD" stroke-width="1" stroke-linejoin="miter"></polygon>
+          <circle cx="22" cy="22" r="5" stroke="#378ADD" stroke-width="1.5"></circle>
+          <line x1="22" y1="3" x2="22" y2="10" stroke="#378ADD" stroke-width="1"></line>
+          <line x1="22" y1="34" x2="22" y2="41" stroke="#378ADD" stroke-width="1"></line>
+          <line x1="3" y1="14" x2="9.5" y2="17.5" stroke="#378ADD" stroke-width="1"></line>
+          <line x1="34.5" y1="26.5" x2="41" y2="30" stroke="#378ADD" stroke-width="1"></line>
+        </svg>
+        <div class="feat-title">Sem dependência de vendas</div>
+        <p class="feat-desc">Fluxo de ativação, cobrança e onboarding 100% self-serve. O cliente entra, escolhe o plano, paga e começa a usar. Você dorme — o produto trabalha.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-n">03 / IP PRÓPRIO</div>
+        <svg class="feat-ico" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="22,2 42,12 42,32 22,42 2,32 2,12" stroke="#378ADD" stroke-width="1" stroke-linejoin="miter"></polygon>
+          <polygon points="22,14 32,19 32,29 22,34 12,29 12,19" stroke="#378ADD" stroke-width="1" stroke-linejoin="miter"></polygon>
+          <circle cx="22" cy="24" r="3" fill="#378ADD"></circle>
+        </svg>
+        <div class="feat-title">Produto nosso, valor do cliente</div>
+        <p class="feat-desc">O IP fica com a YGG. O produto escala sem contratar. Cada novo assinante aumenta a margem — não a estrutura de custos. Receita que cresce sozinha.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ PLANOS ════════════════════ -->
+<div class="section" id="precos">
+  <div class="si">
+    <div class="eyebrow">04 / Planos</div>
+    <div class="pricing-header">
+      <p style="font-size:15px;color:var(--g2);max-width:52ch;line-height:1.65;">Sem taxa de setup. Sem fidelidade obrigatória. Escale ou reduza quando quiser.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- STARTER -->
+      <div class="plan">
+        <div class="plan-name">Starter</div>
+        <p class="plan-desc">Para times começando a crescer.</p>
+        <div class="plan-price">
+          <span class="plan-cur">R$</span>
+          <span class="plan-amt">190</span>
+          <span class="plan-per">/mês</span>
+        </div>
+        <div class="plan-note">Ou R$158/mês no plano anual</div>
+        <div class="plan-hr"></div>
+        <div class="plan-feats">
+          <div class="plan-feat">Até 100 clientes ativos</div>
+          <div class="plan-feat">5 usuários</div>
+          <div class="plan-feat">Dashboard MRR</div>
+          <div class="plan-feat">Relatórios básicos</div>
+          <div class="plan-feat">Suporte por e-mail</div>
+        </div>
+        <a href="#" class="plan-cta outline">Começar grátis →</a>
+      </div>
+
+      <!-- GROWTH -->
+      <div class="plan featured">
+        <div class="plan-badge">Mais popular</div>
+        <div class="plan-name">Growth</div>
+        <p class="plan-desc">Para empresas SaaS em expansão.</p>
+        <div class="plan-price">
+          <span class="plan-cur">R$</span>
+          <span class="plan-amt">890</span>
+          <span class="plan-per">/mês</span>
+        </div>
+        <div class="plan-note">Ou R$742/mês no plano anual</div>
+        <div class="plan-hr"></div>
+        <div class="plan-feats">
+          <div class="plan-feat">Até 1.000 clientes ativos</div>
+          <div class="plan-feat">25 usuários</div>
+          <div class="plan-feat">MRR + ARR + comissões</div>
+          <div class="plan-feat">Todas as integrações</div>
+          <div class="plan-feat">API completa</div>
+          <div class="plan-feat">Suporte prioritário</div>
+        </div>
+        <a href="#" class="plan-cta fill">Começar grátis →</a>
+      </div>
+
+      <!-- SCALE -->
+      <div class="plan">
+        <div class="plan-name">Scale</div>
+        <p class="plan-desc">Para alto volume e SLA exigente.</p>
+        <div class="plan-price">
+          <span class="plan-cur">R$</span>
+          <span class="plan-amt">2.400</span>
+          <span class="plan-per">/mês</span>
+        </div>
+        <div class="plan-note">Ou R$2.000/mês no plano anual</div>
+        <div class="plan-hr"></div>
+        <div class="plan-feats">
+          <div class="plan-feat">Clientes ilimitados</div>
+          <div class="plan-feat">Usuários ilimitados</div>
+          <div class="plan-feat">MRR + ARR + LTV</div>
+          <div class="plan-feat">API dedicada + webhooks</div>
+          <div class="plan-feat">SLA 99,9%</div>
+          <div class="plan-feat">Suporte 24/7</div>
+        </div>
+        <a href="#" class="plan-cta outline">Falar com vendas →</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ STATS ════════════════════ -->
+<div class="stats-bar">
+  <div class="sb">
+    <div class="sb-n">240<em>+</em></div>
+    <div class="sb-l">Assinantes ativos</div>
+  </div>
+  <div class="sb">
+    <div class="sb-n">99<em>,9%</em></div>
+    <div class="sb-l">Uptime garantido</div>
+  </div>
+  <div class="sb">
+    <div class="sb-n">R$<em>0</em></div>
+    <div class="sb-l">Taxa de setup</div>
+  </div>
+  <div class="sb">
+    <div class="sb-n">3<em>min</em></div>
+    <div class="sb-l">Para ativar a conta</div>
+  </div>
+</div>
+
+<!-- ════════════════════ CTA ════════════════════ -->
+<div class="section cta-section" id="sobre">
+  <div class="si">
+    <div class="cta-inner">
+      <h2 class="cta-hl">
+        Pronto para escalar<br>
+        sua receita<br>
+        <em>sem escalar</em><br>
+        sua estrutura?
+      </h2>
+      <div class="cta-btns">
+        <a href="#precos" class="btn-prim" style="font-size:15px;padding:18px 38px;">Ver planos →</a>
+        <a href="index.html" class="btn-sec" style="font-size:13px;padding:13px 28px;">← Voltar ao YGG Group</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <a href="#" class="foot-brand">
+    <svg width="26" height="26" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+      <polygon points="67,28 58.5,42.72 41.5,42.72 33,28 41.5,13.28 58.5,13.28" fill="none" stroke="#378ADD" stroke-width="4" stroke-linejoin="miter"></polygon>
+    </svg>
+    <div>
+      <div class="foot-brand-name">Ygg Cloud</div>
+      <div class="foot-brand-tag">SaaS // MRR</div>
+    </div>
+  </a>
+  <nav class="fn">
+    <a href="#produto">Produto</a>
+    <a href="#precos">Preços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="index.html">YGG Group</a>
+    <a href="index.html#forge">Forge</a>
+    <a href="index.html#flow">Flow</a>
+  </nav>
+  <div class="fcopy">© 2026 YGG GROUP — YGG CLOUD · TODOS OS DIREITOS RESERVADOS</div>
+</footer>
+
+<!-- Isometric illustrations -->
+<script src="_ds/ygg/assets/ygg-isometric.js"></script>
+
+<!-- ════════════════════ SCRIPTS ════════════════════ -->
+<script>
+/* ── Render isometric illustrations into solution cards ── */
+(function () {
+  if (!window.YGGIso) return;
+  const map = {
+    'illu-integration': 'integration',
+    'illu-automation':  'automation',
+    'illu-data':        'data',
+    'illu-architecture':'architecture',
+  };
+  const light = document.documentElement.getAttribute('data-theme') === 'light';
+  Object.entries(map).forEach(([id, name]) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = YGGIso.render(name, { dark: !light });
+  });
+})();
+/* ── Sonar / batimetria canvas (seção conceito) ── */
+(function () {
+  const canvas = document.getElementById('sonar-canvas');
+  if (!canvas) return;
+
+  function pal() {
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    return light
+      ? { bg: '#EAF1F8', minor: 'rgba(20,60,95,', accent: 'rgba(29,111,192,', fade: '234,241,248' }
+      : { bg: '#141C25', minor: 'rgba(180,210,240,', accent: 'rgba(55,138,221,', fade: '20,28,37' };
+  }
+
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const r = canvas.getBoundingClientRect();
+    const W = Math.max(1, Math.round(r.width));
+    const H = Math.max(1, Math.round(r.height || 200));
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const P = pal();
+
+    ctx.fillStyle = P.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const cx = W * 0.28, cy = H * 0.5;
+    const step = 20;
+    const maxR = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.1;
+    const rings = Math.ceil(maxR / step);
+
+    ctx.lineWidth = 1;
+    ctx.lineCap = 'round';
+
+    for (let i = 1; i <= rings; i++) {
+      const rad = i * step;
+      const acc = (i % 5 === 0);
+      ctx.strokeStyle = acc ? `${P.accent}0.52)` : `${P.minor}0.10)`;
+      ctx.lineWidth = acc ? 1.1 : 0.8;
+      ctx.beginPath();
+      let first = true;
+      for (let a = 0; a <= Math.PI * 2 + 0.01; a += 0.09) {
+        const rr = rad * (1 + 0.065 * Math.sin(a * 3 + i * 0.22)
+                             + 0.04  * Math.sin(a * 5 - i * 0.16)
+                             + 0.03  * Math.sin(a * 2 + 1));
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr;
+        first ? (ctx.moveTo(x, y), first = false) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    // ponto central
+    ctx.fillStyle = `${P.accent}.9)`;
+    ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 7); ctx.fill();
+
+    // pings + labels
+    ctx.font = "9px 'JetBrains Mono', monospace";
+    ctx.textBaseline = 'middle';
+    const pings = [
+      [W * 0.62, H * 0.24, 'DEPTH −240M'],
+      [W * 0.50, H * 0.76, 'MRR · ESTÁVEL'],
+      [W * 0.82, H * 0.48, '−1,8 KM'],
+    ];
+    pings.forEach(([px, py, lbl]) => {
+      ctx.strokeStyle = `${P.accent}.55)`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(px - 5, py); ctx.lineTo(px + 5, py);
+      ctx.moveTo(px, py - 5); ctx.lineTo(px, py + 5);
+      ctx.stroke();
+      ctx.fillStyle = `${P.accent}.85)`;
+      ctx.beginPath(); ctx.arc(px, py, 2, 0, 7); ctx.fill();
+      ctx.fillStyle = `${P.accent}.65)`;
+      ctx.textAlign = px > W * 0.6 ? 'right' : 'left';
+      ctx.fillText(lbl, px + (px > W * 0.6 ? -10 : 10), py + 0.5);
+    });
+
+    // fade bordas
+    ['left', 'right'].forEach(side => {
+      const g = ctx.createLinearGradient(
+        side === 'left' ? 0 : W * 0.88, 0,
+        side === 'left' ? W * 0.12 : W, 0
+      );
+      g.addColorStop(0, `rgba(${P.fade},1)`);
+      g.addColorStop(1, `rgba(${P.fade},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(side === 'left' ? 0 : W * 0.88, 0, W * 0.12, H);
+    });
+    // fade top/bottom
+    ['top', 'bottom'].forEach(side => {
+      const g = ctx.createLinearGradient(0, side === 'top' ? 0 : H * 0.7, 0, side === 'top' ? H * 0.28 : H);
+      g.addColorStop(0, `rgba(${P.fade},1)`);
+      g.addColorStop(1, `rgba(${P.fade},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, side === 'top' ? 0 : H * 0.7, W, H * 0.3);
+    });
+  }
+
+  window.YGGRedrawSonar = draw;
+  const ro = new ResizeObserver(() => setTimeout(draw, 80));
+  ro.observe(canvas);
+  if (document.readyState === 'complete') setTimeout(draw, 60);
+  else window.addEventListener('load', () => setTimeout(draw, 60));
+})();
+</script>
+
+<script src="simbolos-baleia-geometry.js"></script>
+<script>
+(function(){
+  var el = document.getElementById('cloud-mark');
+  var light = document.documentElement.getAttribute('data-theme') === 'light';
+  if (el && window.YGGBaleia) { el.innerHTML = YGGBaleia.render({ fill: '#378ADD', bg: light ? '#F3F7FB' : '#04060b', uid: 'hero' }); }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="cloud-dotted-surface.js"></script>
+<script>
+// ── Theme toggle (dark/light) ──
+(function () {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  function isLight(){ return document.documentElement.getAttribute('data-theme') === 'light'; }
+  function reflect(){ btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false'); }
+  function repaint(){
+    if (window.YGGRedrawSonar) window.YGGRedrawSonar();
+    if (window.YGGCloudSurface) window.YGGCloudSurface.setFog(isLight() ? 0xeaf1f8 : 0x05080d);
+    if (window.YGGBaleia) {
+      var el = document.getElementById('cloud-mark');
+      if (el) el.innerHTML = YGGBaleia.render({ fill: '#378ADD', bg: isLight() ? '#F3F7FB' : '#04060b', uid: 'hero' });
+    }
+    if (window.YGGIso) {
+      var map = { 'illu-integration':'integration', 'illu-automation':'automation', 'illu-data':'data', 'illu-architecture':'architecture' };
+      Object.keys(map).forEach(function (id) {
+        var elx = document.getElementById(id);
+        if (elx) elx.innerHTML = YGGIso.render(map[id], { dark: !isLight() });
+      });
+    }
+  }
+  function apply(theme){
+    var root = document.documentElement;
+    root.classList.add('theme-switching');
+    if (theme === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    void root.offsetHeight;
+    try { localStorage.setItem('ygg-theme', theme); } catch(e) {}
+    reflect();
+    repaint();
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ root.classList.remove('theme-switching'); });
+    });
+  }
+  btn.addEventListener('click', function () {
+    apply(isLight() ? 'dark' : 'light');
+  });
+  reflect();
+})();
+</script>
+<script>
+// ── Nav mobile toggle ──
+(function () {
+  const btn  = document.getElementById('navToggle');
+  const menu = document.getElementById('navMenu');
+  if (!btn || !menu) return;
+  function close() {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function () {
+    const isOpen = menu.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', close);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 768) close();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>(function(){try{var t=localStorage.getItem('ygg-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<title>Ygg Forge — Apps sob medida</title>
+<link rel="stylesheet" href="_ds/ygg/colors_and_type.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=Big+Shoulders+Text:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --arm: #B3543A;     /* terracota — acento (claro) */
+    --armd: #D67D5F;    /* terracota — acento (escuro) */
+    --wash: #F5ECE8;    /* lavagem terracota */
+    --ink: #1A1A1A;     /* superfície escura / texto */
+    --ink2: #202020;
+    --ink3: #2A2A2A;
+    --ink-line: #313131;
+    --page: #F4F1EF;    /* off-white quente */
+    --w: #FFFFFF;
+    --gl: #E8E8E8;      /* cinza claro — bordas */
+    --gm: #6B6B6B;      /* cinza médio — texto 2º */
+    --gd: #3A3A3A;
+    --on-dark: #ECE8E4;
+    --on-dark-2: #9A938D;
+
+    --disp: 'Big Shoulders Display', 'Archivo Black', sans-serif;
+    --dispt: 'Big Shoulders Text', 'Inter', sans-serif;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* liquid-glass system (echoes the hero) */
+    --glass: rgba(255,255,255,.045);
+    --glass-2: rgba(255,255,255,.06);
+    --glass-line: rgba(255,255,255,.10);
+    --ember-soft: rgba(179,84,58,.15);
+    --ember-hover: 0 22px 60px -22px rgba(179,84,58,.55), 0 0 0 1px rgba(214,125,95,.30);
+    --blur: blur(16px) saturate(1.2);
+
+    /* page-level surfaces (theme-reactive) */
+    --page-bg: #050403;
+    --hero-bg: #000000;
+    --nav-bg: rgba(26,26,26,.82);
+    --surface-solid: var(--ink);
+    --ghost-border: rgba(255,255,255,.28);
+    --soc-bg: rgba(255,255,255,.02);
+    --hover-wash: rgba(255,255,255,.03);
+    --num-wash: rgba(255,255,255,.04);
+    --field-placeholder: #5A554F;
+    --hero-intro-grad-1: rgba(38,27,22,.30);
+    --hero-intro-grad-2: rgba(16,11,9,.52);
+    --hero-intro-border: rgba(255,255,255,.16);
+    --hero-vignette: linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 34%, rgba(0,0,0,.12) 66%, rgba(5,4,3,.5) 100%);
+  }
+
+  /* ─────────── LIGHT MODE ─────────── */
+  html[data-theme="light"] {
+    --page-bg: var(--page);
+    --hero-bg: var(--page);
+    --nav-bg: rgba(244,241,239,.85);
+    --surface-solid: var(--page);
+    --ink-line: var(--gl);
+    --w: var(--ink);
+    --on-dark: var(--gd);
+    --on-dark-2: var(--gm);
+    --armd: var(--arm);
+    --glass: rgba(26,26,26,.035);
+    --glass-2: rgba(26,26,26,.05);
+    --glass-line: rgba(26,26,26,.10);
+    --ghost-border: rgba(26,26,26,.24);
+    --soc-bg: rgba(26,26,26,.03);
+    --hover-wash: rgba(26,26,26,.03);
+    --num-wash: rgba(26,26,26,.035);
+    --field-placeholder: #B9B2AA;
+    --hero-intro-grad-1: rgba(255,255,255,.60);
+    --hero-intro-grad-2: rgba(244,241,239,.88);
+    --hero-intro-border: rgba(26,26,26,.10);
+  }
+
+  /* switching themes: kill all transitions for one frame so nothing can get
+     stuck mid-interpolation on a var()-driven color/background swap */
+  html.theme-switching, html.theme-switching * { transition: none !important; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--page-bg); color: var(--on-dark);
+    font-family: var(--body); -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  canvas { display: block; }
+  ::selection { background: var(--arm); color: #fff; }
+
+  /* ─────────── accessibility: keyboard focus ─────────── */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--armd);
+    outline-offset: 3px;
+  }
+
+  /* ─────────── nav mobile toggle (hidden ≥981px) ─────────── */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-left: auto;
+    cursor: pointer;
+    z-index: 21;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--on-dark);
+    transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--arm);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .eyebrow.on-dark { color: var(--armd); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 10px; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--arm);
+    border: 1px solid #E4CCC4; background: var(--wash);
+    padding: 6px 13px; border-radius: 2px;
+  }
+  .pill.on-dark { color: var(--armd); border-color: rgba(214,125,95,.32); background: rgba(214,125,95,.07); }
+  .pill .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+  h1, h2, h3 { margin: 0; }
+  .disp { font-family: var(--disp); font-weight: 800; letter-spacing: -.01em; line-height: .94; }
+
+  /* ─────────── reveal ─────────── */
+  [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease-out, cubic-bezier(.22,1,.36,1)), transform .7s var(--ease-out, cubic-bezier(.22,1,.36,1)); }
+  [data-reveal].in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
+  /* ═══════════════ NAV ═══════════════ */
+  .nav {
+    position: sticky; top: 0; z-index: 60;
+    display: flex; align-items: center; gap: 22px;
+    padding: 14px 40px; background: var(--nav-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .nav-back { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--on-dark-2); transition: color .2s; }
+  .nav-back:hover { color: var(--armd); }
+  .nav-sep { width: 1px; height: 22px; background: var(--ink-line); }
+  .nav-brand { display: flex; align-items: center; gap: 11px; }
+  .nav-brand .rino { width: 30px; height: 30px; color: var(--armd); }
+  .nav-brand-label { display: flex; flex-direction: column; line-height: 1; }
+  .nav-brand-name { font-family: var(--disp); font-weight: 800; font-size: 17px; color: var(--w); letter-spacing: .01em; }
+  .nav-brand-tag { font-family: var(--mono); font-size: 8px; letter-spacing: .18em; text-transform: uppercase; color: var(--armd); margin-top: 3px; }
+  .nav-menu { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nl { font-size: 13px; color: var(--on-dark-2); transition: color .2s; }
+  .nl:hover { color: var(--w); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--arm); color: #fff; padding: 10px 16px; border-radius: 2px;
+    transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: #9E4632; transform: translateY(-1px); }
+
+  /* ─────────── theme toggle ─────────── */
+  .theme-toggle {
+    display: inline-flex; align-items: center;
+    background: transparent; border: none; padding: 0;
+    margin-right: 18px; cursor: pointer; flex-shrink: 0;
+  }
+  .tt-track {
+    position: relative; width: 38px; height: 21px;
+    background: var(--glass-2); border: 1px solid var(--glass-line);
+    border-radius: 11px; transition: background .25s, border-color .25s;
+  }
+  .tt-knob {
+    position: absolute; top: 2px; left: 2px; width: 15px; height: 15px;
+    border-radius: 50%; background: var(--armd);
+    transition: transform .25s cubic-bezier(.22,1,.36,1), background .25s;
+  }
+  html[data-theme="light"] .tt-knob { transform: translateX(17px); }
+
+  /* ═══════════════ HERO ═══════════════ */
+  .hero { position: relative; background: var(--hero-bg); overflow: hidden; }
+  /* WebGL neural vortex — spans the whole hero, behind band + glass panel */
+  .hero-vortex { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+  .hero.no-webgl { background: radial-gradient(120% 90% at 18% 8%, #2a1610 0%, #120a07 45%, #000 100%); }
+  .hero-band { position: relative; z-index: 2; height: 372px; }
+  .hero-band::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: var(--hero-vignette);
+  }
+  .hero-band-inner {
+    position: absolute; inset: 0; z-index: 2;
+    max-width: 1240px; margin: 0 auto; padding: 0 40px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding-bottom: 40px; gap: 24px;
+  }
+  .hero-tag {
+    font-family: var(--disp); font-weight: 600; font-size: 27px; line-height: 1.06;
+    color: var(--on-dark); max-width: 420px; letter-spacing: 0;
+  }
+  .hero-tag b { color: var(--armd); font-weight: 700; }
+  .hero-social { display: flex; flex-direction: column; align-items: flex-end; gap: 11px; }
+  .hero-social-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-2); }
+  .social-row { display: flex; gap: 8px; }
+  .soc {
+    width: 34px; height: 34px; border: 1px solid var(--ink-line); border-radius: 3px;
+    display: flex; align-items: center; justify-content: center; color: var(--on-dark-2);
+    transition: all .2s; background: var(--soc-bg);
+  }
+  .soc:hover { color: var(--armd); border-color: rgba(214,125,95,.4); background: rgba(214,125,95,.06); }
+  .soc svg { width: 15px; height: 15px; }
+
+  /* Liquid-glass panel — vortex blurs through from behind */
+  .hero-intro {
+    position: relative; z-index: 2;
+    background: linear-gradient(180deg, var(--hero-intro-grad-1) 0%, var(--hero-intro-grad-2) 100%);
+    -webkit-backdrop-filter: blur(26px) saturate(1.35);
+    backdrop-filter: blur(26px) saturate(1.35);
+    border-top: 1px solid var(--hero-intro-border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 -24px 60px rgba(0,0,0,.28);
+    margin-top: -36px; border-radius: 24px 24px 0 0;
+    padding: 56px 0 66px;
+  }
+  .hero-intro::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(214,125,95,.5), transparent);
+  }
+  .hero-intro .btn-primary { background: var(--arm); }
+  .hero-intro .btn-primary:hover { background: var(--armd); color: #2a1208; transform: translateY(-2px); }
+  .hero-intro-grid {
+    display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end;
+  }
+  .hero-hl {
+    font-family: var(--disp); font-weight: 800; letter-spacing: -.015em; line-height: .9;
+    font-size: clamp(48px, 7vw, 104px); color: var(--w); margin: 22px 0 0;
+    text-shadow: 0 2px 30px rgba(0,0,0,.35);
+  }
+  .hero-hl em { font-style: normal; color: var(--armd); }
+  .hero-sub { font-size: 16px; line-height: 1.6; color: var(--on-dark-2); max-width: 480px; margin: 20px 0 0; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase;
+    background: var(--ink); color: #fff; padding: 16px 24px; border-radius: 3px;
+    transition: background .2s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--arm); transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase;
+    border: 1px solid var(--ink); color: var(--ink); padding: 14px 22px; border-radius: 3px;
+    transition: all .2s;
+  }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+  .btn-ghost.on-dark { border-color: var(--ghost-border); color: var(--on-dark); }
+  .btn-ghost.on-dark:hover { background: var(--armd); border-color: var(--armd); color: var(--ink); }
+
+  /* ═══════════════ SECTION SHELLS ═══════════════ */
+  .sec { position: relative; padding: 110px 0; }
+  .sec::before {
+    content: ""; position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: min(1000px, 92%); height: 560px; pointer-events: none; z-index: 0;
+    background: radial-gradient(46% 50% at 50% 0%, var(--ember-soft), transparent 72%);
+  }
+  .sec-dark { background: transparent; color: var(--on-dark); }
+  .sec-head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
+  .sec-head .pill { margin-bottom: 20px; }
+  .sec-title { font-family: var(--disp); font-weight: 800; font-size: clamp(32px, 4vw, 54px); line-height: .98; letter-spacing: -.01em; color: var(--w); }
+  .sec-title em { font-style: normal; color: var(--armd); }
+  .sec-lead { font-size: 15px; line-height: 1.6; color: var(--on-dark-2); margin-top: 16px; }
+
+  /* ─────────── SOLUÇÕES (products) ─────────── */
+  .sol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .sol-card {
+    position: relative; background: var(--glass); border: 1px solid var(--glass-line);
+    border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    min-height: 430px; backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    transition: transform .35s var(--ease-out, cubic-bezier(.22,1,.36,1)), border-color .35s, box-shadow .35s;
+  }
+  .sol-card:hover { transform: translateY(-6px); border-color: rgba(214,125,95,.40); box-shadow: var(--ember-hover); }
+  .sol-tex { position: relative; height: 200px; border-bottom: 1px solid var(--glass-line); }
+  .sol-tex canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sol-tex::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(214,125,95,.06) 100%);
+  }
+  .sol-num { position: absolute; top: 16px; right: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--on-dark-2); z-index: 2; }
+  .sol-body { padding: 26px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+  .sol-card-title { font-family: var(--disp); font-weight: 700; font-size: 26px; color: var(--w); line-height: 1; }
+  .sol-card-desc { font-size: 13.5px; line-height: 1.6; color: var(--on-dark-2); margin-top: 12px; flex: 1; }
+  .sol-more { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--armd); margin-top: 18px; transition: gap .2s; }
+  .sol-card:hover .sol-more { gap: 12px; }
+
+  /* ─────────── ENGENHARIA (tech selector) ─────────── */
+  .tech { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; }
+  .tech-left-title { font-family: var(--disp); font-weight: 800; font-size: clamp(30px, 3.4vw, 46px); line-height: .98; color: var(--w); letter-spacing: -.01em; margin: 18px 0 26px; }
+  .tech-list { margin-top: 30px; border-top: 1px solid var(--glass-line); }
+  .tech-counter-row { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-2); margin: 24px 0 6px; }
+  .tech-item {
+    display: flex; align-items: center; gap: 16px; padding: 19px 18px;
+    border: 1px solid transparent; border-radius: 6px; cursor: pointer;
+    transition: all .25s var(--ease-out, cubic-bezier(.22,1,.36,1));
+  }
+  .tech-item + .tech-item { margin-top: 4px; }
+  .tech-item:hover { background: var(--hover-wash); }
+  .tech-item.active { background: var(--glass-2); border-color: var(--glass-line); }
+  .tech-ico { width: 40px; height: 40px; border: 1px solid var(--glass-line); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--on-dark-2); flex-shrink: 0; transition: all .25s; }
+  .tech-ico svg { width: 19px; height: 19px; }
+  .tech-item.active .tech-ico { color: var(--armd); border-color: rgba(214,125,95,.4); background: rgba(214,125,95,.07); }
+  .tech-item-label { font-size: 15px; font-weight: 500; color: var(--on-dark-2); transition: color .25s; }
+  .tech-item.active .tech-item-label { color: var(--w); }
+  .tech-bull { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--armd); opacity: 0; transition: opacity .25s; }
+  .tech-item.active .tech-bull { opacity: 1; }
+
+  .tech-viz { position: relative; border: 1px solid var(--glass-line); border-radius: 14px; overflow: hidden; background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: 0 30px 80px -40px rgba(0,0,0,.8); }
+  .tech-viz-top { position: relative; height: 320px; border-bottom: 1px solid var(--glass-line); }
+  .tech-viz-top::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 -50px 70px -30px rgba(179,84,58,.45); }
+  .tech-viz-top canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tech-viz-cut { position: absolute; inset: 0; pointer-events: none; }
+  .tech-viz-idx { position: absolute; top: 20px; left: 24px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--on-dark-2); z-index: 3; }
+  .tech-viz-rino { position: absolute; left: 24px; bottom: 22px; width: 56px; height: 56px; color: rgba(214,125,95,.5); z-index: 3; }
+  .tech-viz-bottom { padding: 30px 28px 32px; }
+  .tech-viz-title { font-family: var(--disp); font-weight: 700; font-size: 30px; color: var(--w); line-height: 1; }
+  .tech-viz-desc { font-size: 14px; line-height: 1.65; color: var(--on-dark-2); margin-top: 14px; }
+
+  /* ─────────── MODELOS (engagement / numbered) ─────────── */
+  .mod-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: center; }
+  .mod-intro-title { font-family: var(--disp); font-weight: 800; font-size: clamp(30px,3.6vw,48px); line-height: .98; color: var(--w); letter-spacing: -.01em; margin-bottom: 20px; }
+  .mod-intro-p { font-size: 15px; line-height: 1.65; color: var(--on-dark-2); margin-bottom: 28px; max-width: 380px; }
+  .mod-cards { display: flex; flex-direction: column; gap: 16px; }
+  .mod-card {
+    position: relative; border: 1px solid var(--glass-line); border-radius: 12px;
+    padding: 28px 30px; overflow: hidden; background: var(--glass);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+  }
+  .mod-card:hover { border-color: rgba(214,125,95,.40); transform: translateX(4px); box-shadow: var(--ember-hover); }
+  .mod-card-num { position: absolute; right: 22px; bottom: -14px; font-family: var(--disp); font-weight: 800; font-size: 92px; line-height: 1; color: var(--num-wash); }
+  .mod-card-head { display: flex; align-items: center; gap: 13px; }
+  .mod-card-ico { width: 22px; height: 22px; color: var(--armd); }
+  .mod-card-title { font-family: var(--disp); font-weight: 700; font-size: 23px; color: var(--w); }
+  .mod-card-desc { font-size: 13.5px; line-height: 1.6; color: var(--on-dark-2); margin-top: 12px; max-width: 480px; position: relative; z-index: 2; }
+
+  /* ─────────── CASES ─────────── */
+  .cases-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .case-card { position: relative; border: 1px solid var(--glass-line); border-radius: 14px; overflow: hidden; background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .case-card:hover { transform: translateY(-5px); box-shadow: var(--ember-hover); border-color: rgba(214,125,95,.40); }
+  .case-tex { position: relative; height: 184px; border-bottom: 1px solid var(--glass-line); }
+  .case-tex canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .case-body { padding: 22px 22px 26px; }
+  .case-meta { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-2); }
+  .case-title { font-family: var(--disp); font-weight: 700; font-size: 22px; color: var(--w); margin-top: 12px; line-height: 1.02; }
+  .case-desc { font-size: 13px; line-height: 1.6; color: var(--on-dark-2); margin-top: 10px; }
+
+  /* ─────────── DEPOIMENTO (testimonial) ─────────── */
+  .testi { position: relative; background: var(--glass); border-radius: 18px; padding: 64px; border: 1px solid var(--glass-line); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: 0 30px 80px -40px rgba(0,0,0,.8); display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; overflow: hidden; }
+  .testi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,125,95,.6), transparent); }
+  .testi-title { font-family: var(--disp); font-weight: 800; font-size: clamp(28px,3vw,42px); line-height: 1; color: var(--w); letter-spacing: -.01em; }
+  .testi-q { font-family: var(--dispt); font-weight: 500; font-size: 22px; line-height: 1.5; color: var(--on-dark); }
+  .testi-q .mark { font-family: var(--disp); font-size: 42px; color: var(--armd); line-height: 0; vertical-align: -8px; margin-right: 6px; }
+  .testi-by { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--glass-line); }
+  .testi-av { width: 46px; height: 46px; border-radius: 50%; background: rgba(214,125,95,.10); border: 1px solid rgba(214,125,95,.30); display: flex; align-items: center; justify-content: center; color: var(--armd); }
+  .testi-av .rino { width: 30px; height: 30px; }
+  .testi-name { font-family: var(--disp); font-weight: 700; font-size: 17px; color: var(--w); }
+  .testi-role { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--on-dark-2); margin-top: 3px; }
+
+  /* ─────────── FAQ ─────────── */
+  .faq-wrap { max-width: 880px; margin: 0 auto; }
+  .faq-row { border-bottom: 1px solid var(--glass-line); border-radius: 10px; transition: background .3s; }
+  .faq-row.open { background: var(--glass); }
+  .faq-q { display: flex; align-items: center; gap: 22px; padding: 26px 4px; cursor: pointer; }
+  .faq-q-num { font-family: var(--mono); font-size: 12px; color: var(--on-dark-2); flex-shrink: 0; }
+  .faq-q-text { font-family: var(--disp); font-weight: 600; font-size: 21px; color: var(--on-dark); flex: 1; transition: color .2s; }
+  .faq-row:hover .faq-q-text, .faq-row.open .faq-q-text { color: var(--w); }
+  .faq-plus { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
+  .faq-plus::before, .faq-plus::after { content: ""; position: absolute; background: var(--armd); transition: transform .3s; }
+  .faq-plus::before { left: 0; top: 7px; width: 16px; height: 2px; }
+  .faq-plus::after { left: 7px; top: 0; width: 2px; height: 16px; }
+  .faq-row.open .faq-plus::after { transform: scaleY(0); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s var(--ease-out, cubic-bezier(.22,1,.36,1)); }
+  .faq-a-inner { padding: 0 60px 28px 56px; font-size: 14.5px; line-height: 1.7; color: var(--on-dark-2); }
+  .faq-row.open .faq-a { max-height: 300px; }
+
+  /* ─────────── CONTATO ─────────── */
+  .contact { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 0; border: 1px solid var(--glass-line); border-radius: 18px; overflow: hidden; background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: 0 30px 80px -40px rgba(0,0,0,.8); }
+  .contact::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: 3; background: linear-gradient(90deg, transparent, rgba(214,125,95,.6), transparent); }
+  .contact-left { padding: 56px; }
+  .contact-hl { font-family: var(--disp); font-weight: 800; font-size: clamp(32px,3.6vw,50px); line-height: .96; color: var(--w); letter-spacing: -.01em; }
+  .contact-hl em { font-style: normal; color: var(--armd); }
+  .contact-info { display: flex; gap: 40px; margin: 32px 0 8px; flex-wrap: wrap; }
+  .ci-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: 7px; }
+  .ci-val { font-size: 14px; color: var(--on-dark); line-height: 1.5; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; margin-top: 36px; }
+  .field { display: flex; flex-direction: column; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: 9px; }
+  .field input, .field textarea {
+    background: transparent; border: none; border-bottom: 1px solid var(--glass-line);
+    color: var(--w); font-family: var(--body); font-size: 14px; padding: 8px 0; outline: none;
+    transition: border-color .2s;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--field-placeholder); }
+  .field input:focus, .field textarea:focus { border-color: var(--armd); }
+  .field textarea { resize: none; min-height: 54px; }
+  .contact-submit { margin-top: 30px; }
+  .contact-right { position: relative; background: #000; border-left: 1px solid var(--glass-line); min-height: 460px; overflow: hidden; }
+  .contact-right canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .contact-right-card {
+    position: absolute; right: 26px; bottom: 26px; z-index: 2;
+    border: 1px solid var(--glass-line); background: rgba(10,8,7,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 8px; padding: 16px 18px;
+  }
+  .contact-right-rino { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%); width: 120px; height: 120px; color: rgba(214,125,95,.16); z-index: 1; }
+
+  /* ─────────── FOOTER ─────────── */
+  .footer { background: transparent; border-top: 1px solid var(--glass-line); padding: 70px 0 40px; position: relative; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-brand .rino { width: 44px; height: 44px; color: var(--armd); }
+  .footer-brand-name { font-family: var(--disp); font-weight: 800; font-size: 24px; color: var(--w); margin-top: 14px; }
+  .footer-brand-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--armd); margin-top: 6px; }
+  .footer-brand-p { font-size: 13px; line-height: 1.6; color: var(--on-dark-2); margin-top: 18px; max-width: 280px; }
+  .footer-col h4 { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-2); margin: 0 0 18px; font-weight: 500; }
+  .footer-col a { display: block; font-size: 13.5px; color: var(--on-dark); margin-bottom: 12px; transition: color .2s; }
+  .footer-col a:hover { color: var(--armd); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--glass-line); flex-wrap: wrap; gap: 14px; }
+  .footer-copy { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--on-dark-2); }
+  .footer-endorse { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--on-dark-2); }
+  .footer-endorse b { color: var(--w); font-weight: 600; }
+  .footer-endorse .hex { display: inline-flex; gap: 2px; }
+  .footer-endorse .hex svg { width: 11px; height: 12px; }
+
+  /* ─────────── responsive ─────────── */
+  @media (max-width: 980px) {
+    .hero-intro-grid { grid-template-columns: 1fr; }
+    .hero-intro-grid .btn-primary { margin-top: 28px; justify-self: start; }
+    .sol-grid, .cases-grid { grid-template-columns: 1fr; }
+    .tech, .mod-grid, .testi, .contact { grid-template-columns: 1fr; }
+    .testi, .contact-left { padding: 40px; }
+    .contact-right { min-height: 300px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+
+    /* nav → hamburger dropdown */
+    .nav-toggle { display: flex; }
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      margin-left: 0;
+      background: var(--surface-solid);
+      border-bottom: 1px solid var(--ink-line);
+      box-shadow: 0 16px 32px -16px rgba(0,0,0,.6);
+      z-index: 20;
+    }
+    .nav-menu.open { display: flex; }
+    .nav-links { flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+    .nl { padding: 15px 20px; border-top: 1px solid var(--ink-line); }
+    .nav-cta { margin: 16px 20px; justify-content: center; }
+    .theme-toggle { padding: 15px 20px; margin: 0; border-top: 1px solid var(--ink-line); width: 100%; justify-content: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 22px; }
+    .nav { padding: 12px 22px; }
+    .hero-band-inner { padding: 0 22px 30px; flex-wrap: wrap; gap: 16px; }
+    .hero-social { align-items: flex-start; }
+    .hero-tag { font-size: 22px; }
+    .sec { padding: 72px 0; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- rhino symbol (faceted, terracotta via currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rino" viewBox="0 0 120 120">
+    <g fill="currentColor" fill-rule="evenodd">
+      <path d="M56.49 37.56L48.09 57.63L53.13 66.33L51.74 71.17L52.34 74.24L40.77 74.14L32.96 70.08L34.64 63.95L29.89 50.61L34.25 44.08L33.36 43.09L28.61 49.82L16.65 51.1L20.8 44.08L32.96 38.05L43.04 40.33L56.49 37.66Z"></path>
+      <path d="M84.37 46.95L87.93 50.81L86.74 53.87L86.94 57.43L89.22 57.33L92.18 55.95L93.07 60.59L92.28 63.36L93.96 65.83L99.79 62.47L98.51 68.5L95.84 70.18L98.9 77.5L100.78 78.98L99.4 82.84L96.14 85.31L92.77 86.2L89.51 85.9L86.55 82.05L79.63 75.92L77.55 72.46L76.66 65.64L77.55 60.2L80.51 52.58L84.27 47.05ZM87.34 68.9L89.91 69.29L91.59 71.77L89.51 71.67L87.24 69ZM93.37 80.47L95.25 81.95L95.05 83.63L93.27 82.15L93.27 80.56Z"></path>
+      <path d="M64.6 33.31L76.46 37.85L83.38 45.66L81.21 48.23L77.15 56.24L75.18 63.46L76.07 72.46L73.5 74.04L75.87 80.66L79.13 83.33L80.61 86.1L69.74 86.2L69.05 81.85L65.78 76.81L66.87 74.34L69.54 73.15L72.31 64.94L73.1 56.74L63.31 44.38L55.4 43.69L58.96 36.57L64.6 33.4Z"></path>
+      <path d="M27.62 51.3L28.71 51.7L33.06 64.35L31.28 69.89L23.27 78.98L23.27 81.65L25.35 83.63L26.14 86.2L23.07 86.2L24.26 86.1L23.07 86L22.97 84.22L21.49 86.1L14.57 86L14.27 83.93L15.95 80.37L16.15 75.62L18.23 69.69L16.05 60.2L14.97 62.18L14.67 66.23L12.69 67.61L12.2 67.12L15.76 52.68L27.72 51.3Z"></path>
+      <path d="M54.61 45.37L62.72 45.76L71.52 57.23L70.73 64.75L67.86 72.56L66.77 72.56L64.5 68.6L54.61 65.93L49.87 57.43L54.71 45.47Z"></path>
+      <path d="M54.41 67.42L63.71 69.99L65.59 73.35L63.21 78.98L62.82 82.15L64.7 83.83L65.78 86.6L62.62 86.69L63.51 86.6L62.62 86.5L62.42 84.72L61.14 86.5L55.01 86.6L56.19 86.5L54.81 86.3L54.51 85.21L55.2 81.26L53.43 72.06L54.51 67.51Z"></path>
+      <path d="M32.07 71.27L38.6 74.63L36.82 77.7L37.01 80.27L40.18 83.53L41.07 86.1L30.29 86.1L30.39 81.65L28.81 75.13L31.97 71.37Z"></path>
+      <path d="M108 61.58L106.62 70.08L101.87 77.2L101.47 77.6L100.09 76.61L97.52 70.78L102.46 68.01L107.9 61.68Z"></path>
+      <path d="M95.05 47.64L94.16 52.09L88.42 56.14L88.42 52.78L91.29 49.03L94.95 47.74Z"></path>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="nav">
+  <a href="index.html" class="nav-back">← YGG Group</a>
+  <div class="nav-sep"></div>
+  <a href="#" class="nav-brand">
+    <svg class="rino"><use href="#rino"></use></svg>
+    <span class="nav-brand-label">
+      <span class="nav-brand-name">Ygg Forge</span>
+      <span class="nav-brand-tag">Apps sob medida</span>
+    </span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-menu" id="navMenu">
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+      <span class="tt-track"><span class="tt-knob"></span></span>
+    </button>
+    <div class="nav-links">
+      <a href="#solucoes" class="nl">Soluções</a>
+      <a href="#engenharia" class="nl">Engenharia</a>
+      <a href="#cases" class="nl">Cases</a>
+      <a href="#faq" class="nl">FAQ</a>
+      <a href="index.html" class="nl">YGG Group</a>
+    </div>
+    <a href="#contato" class="nav-cta">Iniciar projeto →</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <canvas id="vortex" class="hero-vortex" aria-hidden="true"></canvas>
+  <div class="hero-band">
+    <div class="hero-band-inner">
+      <div class="hero-tag">Engenharia sob medida para a indústria que <b>não pode parar.</b></div>
+      <div class="hero-social">
+        <span class="hero-social-lbl">Fale com a engenharia</span>
+        <div class="social-row">
+          <a href="#" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3 0-2.95-1.8-2.95s-2.08 1.4-2.08 2.85V21h-4z"/></svg></a>
+          <a href="#" class="soc" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.34L23.3 22h-6.8l-5.3-6.94L4.9 22H1.8l7.8-8.92L1 2h6.95l4.8 6.34L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg></a>
+          <a href="#" class="soc" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-intro">
+    <div class="wrap">
+      <div class="hero-intro-grid">
+        <div>
+          <span class="pill on-dark"><span class="dot"></span>Back-end · Arquitetura · Integrações · DevOps</span>
+          <h1 class="hero-hl">Sistemas que<br><em>aguentam carga.</em></h1>
+          <p class="hero-sub">Desenvolvimento de aplicações sob medida para o C-suite industrial. Software robusto, construído para durar — peso, blindagem e força contida, do chão de fábrica à diretoria.</p>
+        </div>
+        <a href="#contato" class="btn-primary">Iniciar projeto →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ SOLUÇÕES ═══════════════ -->
+<section class="sec sec-dark" id="solucoes">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="pill on-dark"><span class="dot"></span>Soluções</span>
+      <h2 class="sec-title">O que <em>forjamos</em> para a indústria</h2>
+      <p class="sec-lead">Software sob encomenda, construído do alicerce ao acabamento. O código e o produto são seus — a engenharia é nossa.</p>
+    </div>
+    <div class="sol-grid">
+      <article class="sol-card" data-reveal>
+        <div class="sol-tex"><canvas data-tex="sparks" data-dark="1" data-seed="13"></canvas><span class="sol-num">/ 001</span></div>
+        <div class="sol-body">
+          <h3 class="sol-card-title">Aplicações sob medida</h3>
+          <p class="sol-card-desc">Sistemas de gestão, portais e plataformas internas construídos do zero para o seu processo — não o contrário. Sem mensalidade de SaaS genérico, sem amarras.</p>
+          <a href="#contato" class="sol-more">Saiba mais ↗</a>
+        </div>
+      </article>
+      <article class="sol-card" data-reveal>
+        <div class="sol-tex"><canvas data-tex="blueprint" data-dark="1" data-seed="21"></canvas><span class="sol-num">/ 002</span></div>
+        <div class="sol-body">
+          <h3 class="sol-card-title">Modernização de legado</h3>
+          <p class="sol-card-desc">Reescrita e migração de sistemas críticos sem interromper a operação. Tiramos o peso do código antigo e devolvemos uma base que escala.</p>
+          <a href="#contato" class="sol-more">Saiba mais ↗</a>
+        </div>
+      </article>
+      <article class="sol-card" data-reveal>
+        <div class="sol-tex"><canvas data-tex="perforated" data-dark="1" data-seed="29"></canvas><span class="sol-num">/ 003</span></div>
+        <div class="sol-body">
+          <h3 class="sol-card-title">Integrações & APIs</h3>
+          <p class="sol-card-desc">Conectamos ERPs, máquinas de chão de fábrica e ferramentas corporativas. Uma malha única onde o dado flui sem retrabalho manual.</p>
+          <a href="#contato" class="sol-more">Saiba mais ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ENGENHARIA (tech selector) ═══════════════ -->
+<section class="sec sec-dark" id="engenharia" style="padding-top:30px;">
+  <div class="wrap">
+    <div class="tech" id="tech-selector">
+      <div class="tech-left" data-reveal>
+        <span class="pill on-dark"><span class="dot"></span>Engenharia</span>
+        <h2 class="tech-left-title">Engenharia de ponta para sistemas sob medida.</h2>
+        <a href="#contato" class="btn-ghost on-dark">Falar com o time →</a>
+        <div class="tech-list">
+          <div class="tech-counter-row"><span>Selecione um item</span><span id="tech-counter">1/4</span></div>
+          <div class="tech-item" data-title="Arquitetura escalável" data-desc="Projetamos a fundação antes da primeira linha de código: serviços desacoplados, filas e cache pensados para o pico de carga, não para a média. Cresce com a operação sem reescrita.">
+            <span class="tech-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+            <span class="tech-item-label">Arquitetura escalável</span>
+            <span class="tech-bull"></span>
+          </div>
+          <div class="tech-item" data-title="Back-end robusto" data-desc="Camada de domínio sólida, testes que cobrem o caminho crítico e observabilidade desde o dia um. Software que aguenta carga real e falha de forma previsível — nunca silenciosa.">
+            <span class="tech-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span>
+            <span class="tech-item-label">Back-end robusto</span>
+            <span class="tech-bull"></span>
+          </div>
+          <div class="tech-item" data-title="Integrações industriais" data-desc="Conectamos sistemas que nunca foram feitos para conversar: ERPs antigos, sensores de chão de fábrica, APIs de terceiros. Um barramento único, monitorado, com retry e fila.">
+            <span class="tech-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <span class="tech-item-label">Integrações industriais</span>
+            <span class="tech-bull"></span>
+          </div>
+          <div class="tech-item" data-title="DevOps & Infraestrutura" data-desc="Esteira de deploy automatizada, infraestrutura como código e monitoria 24/7. Subimos versão com segurança e voltamos atrás em segundos quando preciso.">
+            <span class="tech-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="tech-item-label">DevOps & Infraestrutura</span>
+            <span class="tech-bull"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-viz" data-reveal>
+        <div class="tech-viz-top">
+          <canvas id="tech-viz-canvas" data-tex="sparks" data-dark="1" data-seed="11"></canvas>
+          <span class="tech-viz-idx" id="tech-viz-idx">/ 001</span>
+          <svg class="tech-viz-rino"><use href="#rino"></use></svg>
+        </div>
+        <div class="tech-viz-bottom">
+          <h3 class="tech-viz-title" id="tech-viz-title">Arquitetura escalável</h3>
+          <p class="tech-viz-desc" id="tech-viz-desc">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MODELOS DE TRABALHO ═══════════════ -->
+<section class="sec sec-dark" id="modelos">
+  <div class="wrap">
+    <div class="mod-grid">
+      <div class="mod-intro" data-reveal>
+        <span class="pill on-dark"><span class="dot"></span>Como trabalhamos</span>
+        <h2 class="mod-intro-title" style="margin-top:18px;">Sob medida também<br>no engajamento.</h2>
+        <p class="mod-intro-p">Do squad dedicado à sustentação contínua, o modelo se molda ao seu momento — não a um pacote fechado.</p>
+        <a href="#contato" class="btn-ghost on-dark">Iniciar projeto →</a>
+      </div>
+      <div class="mod-cards">
+        <article class="mod-card" data-reveal>
+          <span class="mod-card-num">01</span>
+          <div class="mod-card-head">
+            <svg class="mod-card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <h3 class="mod-card-title">Squads dedicados</h3>
+          </div>
+          <p class="mod-card-desc">Um time multidisciplinar — produto, back-end, front-end e QA — alocado no seu projeto. Ritmo de fábrica de software, com a senioridade de uma boutique.</p>
+        </article>
+        <article class="mod-card" data-reveal>
+          <span class="mod-card-num">02</span>
+          <div class="mod-card-head">
+            <svg class="mod-card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <h3 class="mod-card-title">Auditoria & performance</h3>
+          </div>
+          <p class="mod-card-desc">Diagnóstico de sistemas existentes: gargalos, dívida técnica e custos de infraestrutura. Entregamos um plano priorizado com ganho mensurável.</p>
+        </article>
+        <article class="mod-card" data-reveal>
+          <span class="mod-card-num">03</span>
+          <div class="mod-card-head">
+            <svg class="mod-card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/></svg>
+            <h3 class="mod-card-title">Sustentação 24/7</h3>
+          </div>
+          <p class="mod-card-desc">Monitoria, plantão e evolução contínua do que está em produção. SLA claro, sem surpresa — o sistema que aguenta carga também aguenta o tempo.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CASES + DEPOIMENTO ═══════════════ -->
+<section class="sec" id="cases">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="pill"><span class="dot"></span>Cases</span>
+      <h2 class="sec-title">Construído para <em>durar</em></h2>
+      <p class="sec-lead">Sistemas em produção, aguentando carga real — do chão de fábrica à diretoria.</p>
+    </div>
+    <div class="cases-grid" style="margin-bottom:64px;">
+      <article class="case-card" data-reveal>
+        <div class="case-tex"><canvas data-tex="blueprint" data-dark="1" data-seed="41"></canvas></div>
+        <div class="case-body">
+          <div class="case-meta">Manufatura · 2025</div>
+          <h3 class="case-title">MES para linha de produção</h3>
+          <p class="case-desc">Sistema de execução de manufatura integrado a CLPs e ERP, com apontamento em tempo real de 14 células produtivas.</p>
+        </div>
+      </article>
+      <article class="case-card" data-reveal>
+        <div class="case-tex"><canvas data-tex="sparks" data-dark="1" data-seed="47"></canvas></div>
+        <div class="case-body">
+          <div class="case-meta">Logística · 2025</div>
+          <h3 class="case-title">Plataforma de roteirização</h3>
+          <p class="case-desc">Motor de otimização de rotas para frota própria, reduzindo quilometragem ociosa e devolvendo previsibilidade ao planejamento.</p>
+        </div>
+      </article>
+      <article class="case-card" data-reveal>
+        <div class="case-tex"><canvas data-tex="perforated" data-dark="1" data-seed="53"></canvas></div>
+        <div class="case-body">
+          <div class="case-meta">Energia · 2024</div>
+          <h3 class="case-title">Portal de ativos críticos</h3>
+          <p class="case-desc">Modernização de sistema legado de gestão de ativos, com migração sem downtime e nova malha de integrações.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="testi" data-reveal>
+      <div>
+        <span class="pill"><span class="dot"></span>Parceiros</span>
+        <h2 class="testi-title" style="margin-top:18px;">Software que a diretoria confia.</h2>
+      </div>
+      <div>
+        <p class="testi-q"><span class="mark">“</span>A Forge não entregou só código — entregou um sistema que aguentou o pico da safra sem piscar. É a primeira vez que a TI deixou de ser gargalo e virou alavanca.</p>
+        <div class="testi-by">
+          <div class="testi-av"><svg class="rino"><use href="#rino"></use></svg></div>
+          <div>
+            <div class="testi-name">Diretor de Operações</div>
+            <div class="testi-role">GRUPO INDUSTRIAL · C-SUITE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="sec sec-dark" id="faq">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="pill on-dark"><span class="dot"></span>Dúvidas frequentes</span>
+      <h2 class="sec-title">Perguntas <em>diretas</em></h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-row open" data-reveal>
+        <div class="faq-q"><span class="faq-q-num">01</span><span class="faq-q-text">O código fica com a gente?</span><span class="faq-plus"></span></div>
+        <div class="faq-a"><div class="faq-a-inner">Sim, sempre. Você é dono do código-fonte, do produto e da infraestrutura. Não há lock-in: ao fim do contrato, tudo é entregue documentado e pronto para um time interno assumir.</div></div>
+      </div>
+      <div class="faq-row" data-reveal>
+        <div class="faq-q"><span class="faq-q-num">02</span><span class="faq-q-text">Como a Forge se diferencia de um SaaS pronto?</span><span class="faq-plus"></span></div>
+        <div class="faq-a"><div class="faq-a-inner">SaaS genérico molda o seu processo ao software. Nós fazemos o contrário: o sistema é construído sobre a sua operação real. Sem mensalidade por usuário, sem funcionalidade que você paga e não usa.</div></div>
+      </div>
+      <div class="faq-row" data-reveal>
+        <div class="faq-q"><span class="faq-q-num">03</span><span class="faq-q-text">Vocês integram com sistemas legados?</span><span class="faq-plus"></span></div>
+        <div class="faq-a"><div class="faq-a-inner">É a nossa especialidade. ERPs antigos, bancos de dados proprietários, CLPs e equipamentos de chão de fábrica — construímos a camada de integração que faz tudo conversar, com monitoria e tolerância a falha.</div></div>
+      </div>
+      <div class="faq-row" data-reveal>
+        <div class="faq-q"><span class="faq-q-num">04</span><span class="faq-q-text">Qual o tamanho de projeto que vocês atendem?</span><span class="faq-plus"></span></div>
+        <div class="faq-a"><div class="faq-a-inner">Trabalhamos com média e grande indústria — ticket consultivo, ciclo de meses a anos. Não é o menor preço do mercado; é o sistema que não para na hora que mais importa.</div></div>
+      </div>
+      <div class="faq-row" data-reveal>
+        <div class="faq-q"><span class="faq-q-num">05</span><span class="faq-q-text">O que é a Ygg Forge dentro do YGG Group?</span><span class="faq-plus"></span></div>
+        <div class="faq-a"><div class="faq-a-inner">A Forge é o braço de apps sob medida do YGG Group — ao lado da Cloud (SaaS) e da Flow (automação // IA). É o mais sóbrio dos três: engenharia pesada premium para quem precisa de software robusto.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTATO ═══════════════ -->
+<section class="sec sec-dark" id="contato">
+  <div class="wrap">
+    <div class="contact" data-reveal>
+      <div class="contact-left">
+        <h2 class="contact-hl">Pronto para construir<br>o que <em>aguenta carga?</em></h2>
+        <div class="contact-info">
+          <div><div class="ci-lbl">Telefone</div><div class="ci-val">+55 11 0000-0000</div></div>
+          <div><div class="ci-lbl">E-mail</div><div class="ci-val">forge@ygg.com.br</div></div>
+          <div><div class="ci-lbl">Base</div><div class="ci-val">São Paulo · BR</div></div>
+        </div>
+        <form class="form-grid" onsubmit="return false;">
+          <div class="field"><label>Nome</label><input type="text" placeholder="Seu nome"></div>
+          <div class="field"><label>Empresa</label><input type="text" placeholder="Sua empresa"></div>
+          <div class="field"><label>E-mail</label><input type="email" placeholder="voce@empresa.com"></div>
+          <div class="field"><label>Telefone</label><input type="tel" placeholder="(11) 90000-0000"></div>
+          <div class="field full"><label>Sobre o projeto</label><textarea placeholder="Conte o que você precisa construir..."></textarea></div>
+          <div class="field full"><a href="#" class="btn-ghost on-dark contact-submit">Enviar mensagem →</a></div>
+        </form>
+      </div>
+      <div class="contact-right">
+        <canvas data-vortex class="mini-vortex" data-seed="61" aria-hidden="true"></canvas>
+        <svg class="contact-right-rino"><use href="#rino"></use></svg>
+        <div class="contact-right-card">
+          <div class="hero-social-lbl" style="margin-bottom:9px;">Contato rápido</div>
+          <div class="social-row">
+            <a href="#" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3 0-2.95-1.8-2.95s-2.08 1.4-2.08 2.85V21h-4z"/></svg></a>
+            <a href="#" class="soc" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.34L23.3 22h-6.8l-5.3-6.94L4.9 22H1.8l7.8-8.92L1 2h6.95l4.8 6.34L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg></a>
+            <a href="#" class="soc" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg class="rino"><use href="#rino"></use></svg>
+        <div class="footer-brand-name">Ygg Forge</div>
+        <div class="footer-brand-tag">Apps sob medida</div>
+        <p class="footer-brand-p">Engenharia de software pesada premium para a indústria. Sistemas que aguentam carga — construídos para durar.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="#solucoes">Soluções</a>
+        <a href="#engenharia">Engenharia</a>
+        <a href="#cases">Cases</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>YGG Group</h4>
+        <a href="index.html">YGG Group</a>
+        <a href="cloud.html">Ygg Cloud</a>
+        <a href="flow.html">Ygg Flow</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="#contato">forge@ygg.com.br</a>
+        <a href="#contato">+55 11 0000-0000</a>
+        <a href="#contato">São Paulo · BR</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 YGG GROUP · FORGE. TODOS OS DIREITOS RESERVADOS.</span>
+      <span class="footer-endorse">
+        <span class="hex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D67D5F" stroke-width="2"><polygon points="16,7 14,10.4 10,10.4 8,7 10,3.6 14,3.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9A938D" stroke-width="2"><polygon points="16,7 14,10.4 10,10.4 8,7 10,3.6 14,3.6"/></svg>
+        </span>
+        uma empresa <b>YGG</b>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="forge-page.js"></script>
+<script src="forge-vortex.js"></script>
+<script>
+// ── Theme toggle (dark/light) ──
+(function () {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  function isLight(){ return document.documentElement.getAttribute('data-theme') === 'light'; }
+  function reflect(){ btn.setAttribute('aria-pressed', isLight() ? 'true' : 'false'); }
+  function apply(theme){
+    var root = document.documentElement;
+    root.classList.add('theme-switching');
+    if (theme === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    void root.offsetHeight;
+    try { localStorage.setItem('ygg-theme', theme); } catch(e) {}
+    reflect();
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ root.classList.remove('theme-switching'); });
+    });
+  }
+  btn.addEventListener('click', function () {
+    apply(isLight() ? 'dark' : 'light');
+  });
+  reflect();
+})();
+</script>
+<script>
+// ── Nav mobile toggle ──
+(function () {
+  const btn  = document.getElementById('navToggle');
+  const menu = document.getElementById('navMenu');
+  if (!btn || !menu) return;
+  function close() {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function () {
+    const isOpen = menu.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', close);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 980) close();
+  });
+})();
+</script>
+</body>
+</html>
