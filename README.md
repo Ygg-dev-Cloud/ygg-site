@@ -28,6 +28,7 @@ index.html · forge.html · cloud.html · flow.html
 _ds/ygg/            design system (tokens de cor/tipografia + fontes woff2)
 uploads/            imagens
 *.js                animações por página
+previews/           rascunhos anteriores (v1 institucional e v2 disruptivo), fora do site publicado
 ```
 
 ## Notas da recuperação
