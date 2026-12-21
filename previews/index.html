@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YGG Group — Tecnologia estratégica, projetada para conectar</title>
+  <meta name="description" content="YGG Group integra sistemas, constrói software sob medida e automatiza operações. Três braços — Forge, Cloud e Flow — sob uma marca que conecta os mundos." />
+  <meta name="theme-color" content="#1A1A1A" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YGG Group — Tecnologia estratégica, projetada para conectar" />
+  <meta property="og:description" content="Integração de sistemas, software sob medida e automação com IA. Forge · Cloud · Flow." />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Fonts: Archivo Black (display) + Inter (body) + JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <!-- ====================== TOPBAR ====================== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="mono">&gt; YGG.GROUP // STRATEGIC.TECHNOLOGY</span>
+      <span class="mono topbar__meta">ENGINEERED.TO.CONNECT — 47.42°N</span>
+    </div>
+  </div>
+
+  <!-- ====================== HEADER / NAV ====================== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#hero" aria-label="YGG Group — início">
+        <span class="brand__mark" aria-hidden="true">
+          <!-- Trinity -->
+          <svg viewBox="0 0 100 80" width="34" height="28" focusable="false">
+            <g class="trinity">
+              <polygon class="hex hex--apex" points="42,12.14 58,12.14 66,26 58,39.86 42,39.86 34,26" />
+              <polygon class="hex" points="26,40.14 42,40.14 50,54 42,67.86 26,67.86 18,54" />
+              <polygon class="hex" points="58,40.14 74,40.14 82,54 74,67.86 58,67.86 50,54" />
+            </g>
+          </svg>
+        </span>
+        <span class="brand__word">YGG<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Navegação principal">
+        <a href="#manifesto">Quem somos</a>
+        <a href="#bracos">Braços</a>
+        <a href="#capacidades">Capacidades</a>
+        <a href="#metodo">Método</a>
+        <a href="#casos">Casos</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></g></svg>
+          </span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <a class="btn btn--primary nav__cta" href="#contato">Falar com a YGG</a>
+        <button class="nav__burger" id="navBurger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================== MOBILE MENU ====================== -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Navegação mobile">
+      <span class="mono mobile-menu__label">&gt; NAV.MAP</span>
+      <a href="#manifesto"><span class="mono">01</span> Quem somos</a>
+      <a href="#bracos"><span class="mono">02</span> Braços</a>
+      <a href="#capacidades"><span class="mono">03</span> Capacidades</a>
+      <a href="#metodo"><span class="mono">04</span> Método</a>
+      <a href="#casos"><span class="mono">05</span> Casos</a>
+      <a class="btn btn--primary mobile-menu__cta" href="#contato">Falar com a YGG</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- ====================== HERO (expressivo) ====================== -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <span class="corner corner--tl" aria-hidden="true"></span>
+      <span class="corner corner--tr" aria-hidden="true"></span>
+      <span class="corner corner--bl" aria-hidden="true"></span>
+      <span class="corner corner--br" aria-hidden="true"></span>
+
+      <div class="container hero__inner">
+        <p class="mono hero__eyebrow reveal">&gt; SYS.INTEGRATION // SOFTWARE // AUTOMATION</p>
+        <h1 class="hero__title">
+          <span class="reveal-line">Tecnologia estratégica,</span>
+          <span class="reveal-line">projetada para <span class="accent">conectar</span>.</span>
+        </h1>
+        <p class="hero__lede reveal">
+          A YGG é a árvore que conecta os mundos. Integramos sistemas, construímos
+          software sob medida e automatizamos operações — para que sua empresa tenha
+          menos peças soltas e mais resultado.
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary btn--lg" href="#contato">Iniciar um projeto</a>
+          <a class="btn btn--ghost btn--lg" href="#bracos">Conhecer os braços</a>
+        </div>
+        <dl class="hero__stats reveal" aria-label="Indicadores">
+          <div><dt class="mono">BRAÇOS</dt><dd><span class="count" data-target="3">0</span></dd></div>
+          <div><dt class="mono">SISTEMAS INTEGRADOS</dt><dd><span class="count" data-target="120" data-suffix="+">0</span></dd></div>
+          <div><dt class="mono">UPTIME SUSTENTAÇÃO</dt><dd><span class="count" data-target="99" data-suffix="%">0</span></dd></div>
+        </dl>
+      </div>
+      <span class="hero__scroll mono" aria-hidden="true">SCROLL ↓</span>
+    </section>
+
+    <!-- ====================== LOGOS / PROVA ====================== -->
+    <section class="marquee-section" aria-label="Quem confia na YGG">
+      <p class="mono marquee-section__label container">&gt; TRUSTED.BY</p>
+      <div class="marquee" id="marquee">
+        <div class="marquee__track">
+          <span>FANTUCI</span><span class="dot">+</span>
+          <span>ÊXITO</span><span class="dot">+</span>
+          <span>SIMAS</span><span class="dot">+</span>
+          <span>INDÚSTRIA</span><span class="dot">+</span>
+          <span>VAREJO</span><span class="dot">+</span>
+          <span>LOGÍSTICA</span><span class="dot">+</span>
+          <span>FANTUCI</span><span class="dot">+</span>
+          <span>ÊXITO</span><span class="dot">+</span>
+          <span>SIMAS</span><span class="dot">+</span>
+          <span>INDÚSTRIA</span><span class="dot">+</span>
+          <span>VAREJO</span><span class="dot">+</span>
+          <span>LOGÍSTICA</span><span class="dot">+</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== MANIFESTO ====================== -->
+    <section class="section manifesto" id="manifesto">
+      <div class="container manifesto__grid">
+        <div class="manifesto__head">
+          <p class="mono section__eyebrow">&gt; 01 / QUEM.SOMOS</p>
+          <h2 class="section__title">
+            Uma raiz. <br />Sistemas que conversam.
+          </h2>
+        </div>
+        <div class="manifesto__body">
+          <p class="lead">
+            YGG vem de <strong>Yggdrasil</strong>, a árvore que liga todos os mundos.
+            É exatamente o que fazemos: ligamos ERPs, APIs, planilhas, WhatsApp e
+            agentes de IA em um sistema que funciona como um só.
+          </p>
+          <p>
+            Operamos como uma casa de tecnologia com três braços especializados, mas
+            com uma mesma engenharia, uma mesma estética e um mesmo rigor. Você fala
+            com a YGG — e a YGG resolve a frente certa.
+          </p>
+          <ul class="manifesto__pillars">
+            <li><span class="mono">SÓLIDO</span> Construído para durar, não para impressionar.</li>
+            <li><span class="mono">CONECTADO</span> Integração é o produto, não o detalhe.</li>
+            <li><span class="mono">MENSURÁVEL</span> Cada entrega tem métrica e dono.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== BRAÇOS ====================== -->
+    <section class="section bracos" id="bracos">
+      <div class="container">
+        <div class="section__head">
+          <p class="mono section__eyebrow">&gt; 02 / OS.TRÊS.BRAÇOS</p>
+          <h2 class="section__title">Terra, água e ar.<br />Três frentes, uma família.</h2>
+          <p class="section__sub">
+            Cada braço tem identidade, modelo de negócio e especialidade próprios —
+            unidos pela engenharia e pelo selo YGG.
+          </p>
+        </div>
+
+        <div class="bracos__grid">
+          <!-- Forge -->
+          <article class="braco" data-accent="forge">
+            <header class="braco__top">
+              <span class="braco__mascot mono" aria-hidden="true">⌬</span>
+              <span class="mono braco__tag">&gt; APPS.SOB.MEDIDA</span>
+            </header>
+            <h3 class="braco__name">Ygg <span>Forge</span></h3>
+            <p class="braco__desc">
+              Forjamos o aplicativo que sua operação precisa. Projeto sob medida, do
+              diagnóstico ao deploy, com o código e o produto sendo seus.
+            </p>
+            <ul class="braco__list">
+              <li>Apps web e mobile sob demanda</li>
+              <li>Sistemas internos (MES, portais, ERPs)</li>
+              <li>Entrega por projeto, IP do cliente</li>
+            </ul>
+            <footer class="braco__foot">
+              <span class="mono">TERRA · MASSA &amp; MATÉRIA</span>
+              <a href="#contato" class="braco__link">forge.ygg.com.br →</a>
+            </footer>
+          </article>
+
+          <!-- Cloud -->
+          <article class="braco" data-accent="cloud">
+            <header class="braco__top">
+              <span class="braco__mascot mono" aria-hidden="true">≋</span>
+              <span class="mono braco__tag">&gt; SAAS // MRR</span>
+            </header>
+            <h3 class="braco__name">Ygg <span>Cloud</span></h3>
+            <p class="braco__desc">
+              Produtos próprios vendidos como assinatura. Receita recorrente, evolução
+              contínua e a profundidade de uma plataforma feita para escalar.
+            </p>
+            <ul class="braco__list">
+              <li>SaaS B2B com mensalidade</li>
+              <li>Plataformas multi-tenant</li>
+              <li>Produto evoluído de forma contínua</li>
+            </ul>
+            <footer class="braco__foot">
+              <span class="mono">ÁGUA · PROFUNDIDADE</span>
+              <a href="#contato" class="braco__link">cloud.ygg.com.br →</a>
+            </footer>
+          </article>
+
+          <!-- Flow -->
+          <article class="braco" data-accent="flow">
+            <header class="braco__top">
+              <span class="braco__mascot mono" aria-hidden="true">⋗</span>
+              <span class="mono braco__tag">&gt; AUTOMAÇÃO // IA</span>
+            </header>
+            <h3 class="braco__name">Ygg <span>Flow</span></h3>
+            <p class="braco__desc">
+              Automações e agentes de IA que trabalham sozinhos. Muitos agentes
+              coordenados — o fluxo é o próprio argumento do produto.
+            </p>
+            <ul class="braco__list">
+              <li>n8n, integrações e orquestração</li>
+              <li>Agentes de IA e copilotos</li>
+              <li>Implementação + sustentação</li>
+            </ul>
+            <footer class="braco__foot">
+              <span class="mono">AR · MOVIMENTO</span>
+              <a href="#contato" class="braco__link">flow.ygg.com.br →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== CAPACIDADES ====================== -->
+    <section class="section capacidades" id="capacidades">
+      <div class="container">
+        <div class="section__head">
+          <p class="mono section__eyebrow">&gt; 03 / CAPACIDADES</p>
+          <h2 class="section__title">O que colocamos para rodar</h2>
+        </div>
+        <div class="cap-grid">
+          <article class="cap"><span class="mono cap__id">&gt; SYS.INTEGRATION</span><h3>Integração de sistemas</h3><p>Conectamos ERPs, APIs e ferramentas que hoje não se falam.</p></article>
+          <article class="cap"><span class="mono cap__id">&gt; FLOW.AUTOMATION</span><h3>Automação de fluxo</h3><p>Processos manuais viram esteiras que rodam sem você.</p></article>
+          <article class="cap"><span class="mono cap__id">&gt; SOFTWARE.ARCH</span><h3>Arquitetura de software</h3><p>Sistemas em camadas, pensados para evoluir sem quebrar.</p></article>
+          <article class="cap"><span class="mono cap__id">&gt; AI.PROCESSOR</span><h3>Inteligência artificial</h3><p>Agentes e copilotos aplicados a problemas reais de operação.</p></article>
+          <article class="cap"><span class="mono cap__id">&gt; DATA.ANALYTICS</span><h3>Dados &amp; analytics</h3><p>Da coleta ao painel: decisão baseada em número, não em achismo.</p></article>
+          <article class="cap"><span class="mono cap__id">&gt; SECURITY.LAYERS</span><h3>Robustez &amp; segurança</h3><p>Camadas de defesa e observabilidade em tudo que entregamos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== MÉTODO ====================== -->
+    <section class="section metodo" id="metodo">
+      <div class="container">
+        <div class="section__head">
+          <p class="mono section__eyebrow">&gt; 04 / MÉTODO</p>
+          <h2 class="section__title">Do diagnóstico à sustentação</h2>
+          <p class="section__sub">Uma sequência, não um pacote. Cada etapa tem entrega e métrica.</p>
+        </div>
+        <ol class="steps">
+          <li class="step"><span class="mono step__num">01</span><h3>Diagnóstico</h3><p>Mapeamos sistemas, gargalos e onde a tecnologia paga a conta.</p></li>
+          <li class="step"><span class="mono step__num">02</span><h3>Arquitetura</h3><p>Desenhamos a solução — integração, software ou automação — antes de uma linha de código.</p></li>
+          <li class="step"><span class="mono step__num">03</span><h3>Construção</h3><p>Entregas curtas e visíveis. Você acompanha cada incremento rodando.</p></li>
+          <li class="step"><span class="mono step__num">04</span><h3>Sustentação</h3><p>Observabilidade e evolução contínua. O que entra no ar, fica de pé.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================== CASOS / NÚMEROS ====================== -->
+    <section class="section casos" id="casos">
+      <div class="container">
+        <div class="section__head">
+          <p class="mono section__eyebrow">&gt; 05 / RESULTADO</p>
+          <h2 class="section__title">Menos passos manuais.<br />Mais throughput.</h2>
+        </div>
+        <div class="casos__grid">
+          <div class="metric"><span class="count metric__num" data-target="70" data-suffix="%">0</span><p>menos tarefas manuais após automação de fluxos.</p></div>
+          <div class="metric"><span class="count metric__num" data-target="12">0</span><p>semanas — do diagnóstico ao primeiro app em produção.</p></div>
+          <div class="metric"><span class="count metric__num" data-target="24" data-suffix="/7">0</span><p>de sustentação e observabilidade nos fluxos críticos.</p></div>
+        </div>
+        <blockquote class="quote">
+          <p>"Connected systems, fewer moving parts."</p>
+          <cite class="mono">&gt; YGG.THESIS</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ====================== CTA / CONTATO ====================== -->
+    <section class="section cta" id="contato">
+      <span class="corner corner--tl" aria-hidden="true"></span>
+      <span class="corner corner--tr" aria-hidden="true"></span>
+      <span class="corner corner--bl" aria-hidden="true"></span>
+      <span class="corner corner--br" aria-hidden="true"></span>
+      <div class="container cta__inner">
+        <p class="mono section__eyebrow">&gt; START.HERE</p>
+        <h2 class="cta__title">Vamos conectar o que está solto?</h2>
+        <p class="cta__sub">Conte o desafio. A gente devolve um diagnóstico e a frente certa — Forge, Cloud ou Flow.</p>
+        <form class="cta__form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Nome</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Seu nome" />
+            <span class="field__error" data-for="name"></span>
+          </div>
+          <div class="field">
+            <label for="email">E-mail corporativo</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com" />
+            <span class="field__error" data-for="email"></span>
+          </div>
+          <div class="field field--full">
+            <label for="msg">Desafio</label>
+            <textarea id="msg" name="msg" rows="3" required placeholder="Ex.: preciso integrar meu ERP ao WhatsApp e automatizar pedidos."></textarea>
+            <span class="field__error" data-for="msg"></span>
+          </div>
+          <button class="btn btn--primary btn--lg cta__submit" type="submit">Enviar mensagem</button>
+          <p class="cta__status mono" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#hero" aria-label="YGG Group">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 100 80" width="30" height="24" focusable="false">
+              <g class="trinity">
+                <polygon class="hex hex--apex" points="42,12.14 58,12.14 66,26 58,39.86 42,39.86 34,26" />
+                <polygon class="hex" points="26,40.14 42,40.14 50,54 42,67.86 26,67.86 18,54" />
+                <polygon class="hex" points="58,40.14 74,40.14 82,54 74,67.86 58,67.86 50,54" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand__word">YGG<span class="brand__dot">.</span></span>
+        </a>
+        <p class="footer__tag">A árvore que conecta os mundos.</p>
+        <p class="mono footer__seal">&gt; POWERED.BY.YGG</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Braços">
+        <h4 class="mono">BRAÇOS</h4>
+        <a href="#bracos">Ygg Forge</a>
+        <a href="#bracos">Ygg Cloud</a>
+        <a href="#bracos">Ygg Flow</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Empresa">
+        <h4 class="mono">EMPRESA</h4>
+        <a href="#manifesto">Quem somos</a>
+        <a href="#metodo">Método</a>
+        <a href="#casos">Casos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="footer__col">
+        <h4 class="mono">CONTATO</h4>
+        <a href="mailto:contato@ygg.com.br">contato@ygg.com.br</a>
+        <a href="#">ygg.com.br</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span class="mono">© <span id="year">2026</span> YGG GROUP — TODOS OS DIREITOS RESERVADOS</span>
+      <span class="mono">FORGE · CLOUD · FLOW</span>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/hero-canvas.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
