@@ -21,6 +21,12 @@ Animações em `<canvas>` puro. Tema claro/escuro persistido em `localStorage`.
 python -m http.server 5173
 ```
 
+## Publicação
+
+O site é publicado no **Netlify**, conectado a este repositório: cada merge na
+branch `main` gera uma nova publicação automaticamente, com HTTPS (Let's
+Encrypt) gerenciado pelo Netlify. A configuração fica em `netlify.toml`.
+
 ## Estrutura
 
 ```

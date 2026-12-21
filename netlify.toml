@@ -1,0 +1,27 @@
+# Configuração de publicação no Netlify.
+# O site é estático (HTML/CSS/JS puro): não há etapa de build,
+# o Netlify só publica os arquivos da raiz do repositório.
+
+[build]
+  publish = "."
+
+# Cabeçalhos de segurança aplicados a todas as páginas.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+# Fontes e imagens mudam pouco: o navegador pode guardar em cache por 30 dias.
+[[headers]]
+  for = "/_ds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
